@@ -1,0 +1,249 @@
+/* FewerScreen · fewerscreen.net — small, dependency-free page script */
+(function () {
+  'use strict';
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Nav: border on scroll + mobile menu ---------- */
+  const nav = document.querySelector('.nav');
+  const toggle = document.getElementById('nav-toggle');
+  const links = document.getElementById('nav-links');
+
+  const onScroll = () => nav && nav.classList.toggle('is-scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if (toggle && links) {
+    const setOpen = (open) => {
+      links.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    toggle.addEventListener('click', () => setOpen(!links.classList.contains('is-open')));
+    links.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+  }
+
+  /* ---------- Reveal on scroll (staggered within each group) ---------- */
+  const reveals = document.querySelectorAll('.reveal');
+  reveals.forEach((el) => {
+    const siblings = Array.from(el.parentElement.children).filter((c) => c.classList.contains('reveal'));
+    const i = siblings.indexOf(el);
+    if (i > 0) el.style.setProperty('--d', `${Math.min(i, 5) * 80}ms`);
+  });
+
+  if ('IntersectionObserver' in window && !reducedMotion) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add('is-in'));
+  }
+
+  /* ---------- Load Autofill demo ---------- */
+  const scenarios = {
+    flagged: {
+      subject: 'Urgent load: Atlanta, GA to Charlotte, NC',
+      from: 'orders@peachtreefoods.example',
+      pdf: 'BOL_Draft_774.pdf',
+      excerpt: "Need a 53' Reefer (36°F) from our Atlanta warehouse to Charlotte Cold Storage Friday morning. 22 pallets. Exact weight still being scaled on the dock.",
+      fields: [
+        ['Origin', 'Atlanta, GA 30318'],
+        ['Destination', 'Charlotte, NC 28208'],
+        ['Equipment', "53' Reefer (36°F)"],
+        ['Weight', 'Missing: broker to confirm', true],
+        ['Pickup', 'Friday 07:00–10:00'],
+        ['Attachment', 'BOL_Draft_774.pdf']
+      ],
+      summary: '5 fields filled · 1 missing detail flagged'
+    },
+    complete: {
+      subject: 'Tender #4821: Chicago, IL to Dallas, TX (Dry Van)',
+      from: 'dispatch@midwestpackaging.example',
+      pdf: 'Tender_4821.pdf',
+      excerpt: "Pickup tomorrow 08:00–12:00 at 2410 W Fulton St, Chicago IL. Deliver Thu 14:00 at 8800 Stemmons Fwy, Dallas TX. 38,400 lbs palletized cartons. 53' Dry Van. Ref PO-99214.",
+      fields: [
+        ['Origin', 'Chicago, IL 60612'],
+        ['Destination', 'Dallas, TX 75247'],
+        ['Equipment', "53' Dry Van"],
+        ['Weight', '38,400 lbs'],
+        ['Pickup', 'Tomorrow 08:00–12:00'],
+        ['Attachment', 'Tender_4821.pdf']
+      ],
+      summary: 'All 6 fields ready for review'
+    },
+    multistop: {
+      subject: '2-stop flatbed: Columbus, OH → Nashville → Memphis',
+      from: 'logistics@buckeyesteel.example',
+      pdf: 'RateReq_2091.pdf',
+      excerpt: "48' Flatbed with tarps. Load Columbus OH Monday 06:00. Drop 1: Nashville TN Tue 09:00. Final: Memphis TN Tue 16:00. Total 44,200 lbs steel coils.",
+      fields: [
+        ['Origin', 'Columbus, OH 43228'],
+        ['Stops', 'Nashville, TN → Memphis, TN'],
+        ['Equipment', "48' Flatbed + tarps"],
+        ['Weight', '44,200 lbs'],
+        ['Pickup', 'Monday 06:00'],
+        ['Attachment', 'RateReq_2091.pdf']
+      ],
+      summary: 'Both stops mapped · ready for review'
+    }
+  };
+
+  const stage = document.getElementById('demo-stage');
+  const sendBtn = document.getElementById('demo-send');
+  const approveBtn = document.getElementById('demo-approve');
+  const statusEl = document.getElementById('demo-status');
+  const fieldsEl = document.getElementById('mock-fields');
+  const tabs = document.querySelectorAll('[data-scenario]');
+  const $ = (id) => document.getElementById(id);
+
+  let current = 'flagged';
+  let timers = [];
+  const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+  const later = (fn, ms) => timers.push(setTimeout(fn, reducedMotion ? 0 : ms));
+
+  function setStatus(text, kind) {
+    statusEl.textContent = text;
+    statusEl.className = 'status' + (kind ? ` is-${kind}` : '');
+  }
+
+  function render(key) {
+    clearTimers();
+    current = key;
+    const sc = scenarios[key];
+
+    tabs.forEach((t) => {
+      const on = t.dataset.scenario === key;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', String(on));
+    });
+
+    $('mock-subject').textContent = sc.subject;
+    $('mock-from').textContent = sc.from;
+    $('mock-excerpt').textContent = sc.excerpt;
+    $('mock-pdf').textContent = sc.pdf;
+
+    fieldsEl.replaceChildren(...sc.fields.map(([label, value, missing]) => {
+      const row = document.createElement('div');
+      row.className = 'field-row' + (missing ? ' is-missing' : '');
+      const dt = document.createElement('dt');
+      dt.textContent = label;
+      const dd = document.createElement('dd');
+      dd.textContent = '—';
+      dd.dataset.value = value;
+      row.append(dt, dd);
+      return row;
+    }));
+
+    stage.classList.remove('is-flowing', 'is-filled', 'is-approved');
+    sendBtn.disabled = false;
+    approveBtn.disabled = true;
+    approveBtn.textContent = 'Approve & create in Tai';
+    setStatus('Waiting for the broker to click Send to Tai');
+  }
+
+  function send() {
+    clearTimers();
+    const sc = scenarios[current];
+    sendBtn.disabled = true;
+    stage.classList.remove('is-filled', 'is-approved');
+    stage.classList.add('is-flowing');
+    setStatus('Reading the email and PDF…', 'busy');
+
+    fieldsEl.querySelectorAll('.field-row').forEach((row, i) => {
+      row.classList.remove('is-populated');
+      row.querySelector('dd').textContent = '—';
+      later(() => {
+        row.querySelector('dd').textContent = row.querySelector('dd').dataset.value;
+        row.classList.add('is-populated');
+      }, 350 + i * 140);
+    });
+
+    later(() => {
+      stage.classList.remove('is-flowing');
+      stage.classList.add('is-filled');
+      const hasMissing = sc.fields.some((f) => f[2]);
+      setStatus(sc.summary, hasMissing ? 'warn' : 'ready');
+      approveBtn.disabled = false;
+      sendBtn.disabled = false;
+    }, 350 + sc.fields.length * 140 + 200);
+  }
+
+  function approve() {
+    stage.classList.add('is-approved');
+    approveBtn.disabled = true;
+    approveBtn.textContent = 'Created in Tai ✓';
+    setStatus('Shipment created with PDF attached · ready to post to Truckstop from Tai', 'done');
+  }
+
+  if (stage && sendBtn && approveBtn && statusEl && fieldsEl) {
+    tabs.forEach((t) => t.addEventListener('click', () => render(t.dataset.scenario)));
+    sendBtn.addEventListener('click', send);
+    approveBtn.addEventListener('click', approve);
+    render(current);
+
+    // Play once automatically the first time the demo scrolls into view
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          io.disconnect();
+          setTimeout(() => { if (!stage.classList.contains('is-filled')) send(); }, 600);
+        }
+      }, { threshold: 0.45 });
+      io.observe(stage);
+    }
+  }
+
+  /* ---------- Hours-saved calculator ---------- */
+  const loads = $('calc-loads');
+  const mins = $('calc-mins');
+  const people = $('calc-brokers');
+  const CHECK_MIN = 1;   // a person still checks each filled-in load (matches the proposal)
+  const WORKDAYS = 21;
+
+  function paint(input) {
+    const p = ((input.value - input.min) / (input.max - input.min)) * 100;
+    input.style.setProperty('--p', `${p}%`);
+  }
+
+  function recalc() {
+    const l = +loads.value, m = +mins.value, n = +people.value;
+    $('calc-loads-val').textContent = l;
+    $('calc-mins-val').textContent = `${m} min`;
+    $('calc-brokers-val').textContent = n;
+
+    const monthly = l * n * WORKDAYS;
+    const hours = Math.round((monthly * Math.max(m - CHECK_MIN, 0)) / 60);
+    $('calc-hours').textContent = hours.toLocaleString();
+    $('calc-days').textContent = (hours / 8).toFixed(1);
+    $('calc-entries').textContent = monthly.toLocaleString();
+    [loads, mins, people].forEach(paint);
+  }
+
+  if (loads && mins && people) {
+    [loads, mins, people].forEach((el) => el.addEventListener('input', recalc));
+    recalc();
+  }
+
+  /* ---------- Contact form → opens the visitor's email app ---------- */
+  const form = $('pilot-form');
+  const feedback = $('form-feedback');
+  if (form && feedback) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const get = (k) => String(d.get(k) || '').trim();
+      const subject = encodeURIComponent(`Pilot walkthrough: ${get('company') || get('name')}`);
+      const body = encodeURIComponent(
+        `Name: ${get('name')}\nCompany: ${get('company')}\nEmail: ${get('email')}\n\nWhat we want to connect:\n${get('notes')}\n`
+      );
+      feedback.textContent = 'Opening your email app… If nothing happens, write to hello@fewerscreen.net.';
+      window.location.href = `mailto:hello@fewerscreen.net?subject=${subject}&body=${body}`;
+    });
+  }
+})();

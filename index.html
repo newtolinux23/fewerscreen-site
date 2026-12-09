@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FewerScreen — Fewer screens. Your systems, simply connected.</title>
+  <meta name="description" content="FewerScreen connects the tools businesses already use so information moves on its own. Featuring Load Autofill for freight brokerages using Outlook and Descartes Tai TMS.">
+  <meta property="og:title" content="FewerScreen — Fewer screens. Your systems, simply connected.">
+  <meta property="og:description" content="Less typing. More business.">
+  <meta property="og:url" content="https://fewerscreen.net">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="FewerScreen home">
+        <svg class="brand-mark" viewBox="6 24 66 50" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M39 34V64H62" stroke="#6AA6EC" stroke-width="4.2"/><path d="M16 34H62" stroke="#257DE0" stroke-width="5"/></g><circle cx="16" cy="34" r="7.2" fill="#132238"/><circle cx="62" cy="34" r="7.2" fill="#257DE0"/><circle cx="62" cy="64" r="7.2" fill="#FF6A2B"/></svg><span class="brand-name">Fewer<span>Screen</span></span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span>
+      </button>
+      <nav class="nav-links" id="nav-links" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#load-autofill">Load Autofill</a>
+        <a href="#values">How we work</a>
+        <a href="#pilot">Pilot</a>
+        <a class="btn btn-dark btn-sm" href="#contact">Start a pilot</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot dot-orange"></span>Now piloting with freight brokerages</p>
+          <h1>Fewer screens.<br><span class="accent">Your systems, simply connected.</span></h1>
+          <p class="lead">
+            FewerScreen connects the tools your team already uses, so information moves on its own
+            and people can focus on serving customers and growing the business.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#load-autofill">See Load Autofill work</a>
+            <a class="btn btn-ghost" href="#pilot">How the 30-day pilot works <span aria-hidden="true">→</span></a>
+          </div>
+          <ul class="hero-points">
+            <li><strong>One click</strong> from an Outlook email to a ready draft in Tai</li>
+            <li><strong>Human approved</strong>: nothing is created until your team says so</li>
+          </ul>
+        </div>
+
+        <!-- Product illustration: Outlook email → wire → Tai draft -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="mock mock-mail">
+            <div class="mock-bar"><span class="mock-app">Outlook</span><span class="mock-meta">Inbox</span></div>
+            <div class="mail-head">
+              <div class="avatar">PF</div>
+              <div>
+                <div class="mail-from-line">Peachtree Foods</div>
+                <div class="mail-subj-line">Load: Atlanta, GA → Charlotte, NC</div>
+              </div>
+            </div>
+            <div class="skeleton"><i style="width:92%"></i><i style="width:78%"></i><i style="width:64%"></i></div>
+            <div class="mail-foot">
+              <span class="file-chip"><b>PDF</b> BOL_Draft_774.pdf</span>
+              <span class="send-chip">Send to Tai</span>
+            </div>
+          </div>
+
+          <svg class="hero-wire" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path class="wire-base" d="M 0 0 V 100 H 100" />
+            <path class="wire-flow" d="M 0 0 V 100 H 100" />
+          </svg>
+          <span class="node node-white"></span>
+          <span class="node node-blue"></span>
+          <span class="node node-orange"></span>
+
+          <div class="mock mock-tai">
+            <div class="mock-bar"><span class="mock-app">Tai TMS</span><span class="mock-meta">New shipment · draft</span></div>
+            <dl class="mini-fields">
+              <div><dt>Origin</dt><dd>Atlanta, GA 30318</dd></div>
+              <div><dt>Destination</dt><dd>Charlotte, NC 28208</dd></div>
+              <div><dt>Equipment</dt><dd>53′ Reefer · 36°F</dd></div>
+              <div class="is-missing"><dt>Weight</dt><dd>Missing: please check</dd></div>
+              <div><dt>Pickup</dt><dd>Fri 07:00–10:00</dd></div>
+            </dl>
+            <div class="mini-approve">Approve &amp; create</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">What FewerScreen does</p>
+          <h2>Stop copying the same details from one screen to another.</h2>
+          <p class="section-lead">
+            We build simple software that takes repetitive typing off your team's hands. We don't ask
+            your business to replace its systems. We connect them, starting with the single task
+            that wastes the most hours every week.
+          </p>
+        </div>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-node node-white-ring">1</span>
+            <h3>Keep the tools you already know</h3>
+            <p>No big migration and no new system to learn. FewerScreen connects to the inbox and software your team works in every day.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-node node-orange-fill">2</span>
+            <h3>See what's missing at a glance</h3>
+            <p>When an email or PDF leaves out a weight, pickup time or reference number, it's flagged in orange so nothing slips through.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-node node-blue-fill">3</span>
+            <h3>Your people stay in control</h3>
+            <p>FewerScreen fills in the form. A real person on your team reviews and approves every record before it goes live.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- LOAD AUTOFILL DEMO -->
+    <section class="section section-dark" id="load-autofill">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker kicker-light">Featured product · Freight brokerages</p>
+          <h2>Load Autofill for Outlook &amp; Descartes Tai TMS</h2>
+          <p class="section-lead">
+            Today, brokers retype shipment tenders from emails and PDFs into Tai by hand. With Load
+            Autofill: open the email, click <strong>Send to Tai</strong>, check the draft, approve.
+            Try it below.
+          </p>
+        </div>
+
+        <div class="demo reveal">
+          <div class="demo-toolbar">
+            <div class="segmented" role="tablist" aria-label="Sample tender emails">
+              <button type="button" role="tab" class="seg is-active" data-scenario="flagged" aria-selected="true">Missing weight</button>
+              <button type="button" role="tab" class="seg" data-scenario="complete" aria-selected="false">Complete dry van</button>
+              <button type="button" role="tab" class="seg" data-scenario="multistop" aria-selected="false">2-stop flatbed</button>
+            </div>
+            <span class="demo-note">Sample emails · demo only</span>
+          </div>
+
+          <div class="demo-stage" id="demo-stage">
+            <!-- Outlook pane -->
+            <div class="pane pane-mail">
+              <div class="pane-bar">
+                <span class="pane-app"><span class="pane-dot"></span>Outlook</span>
+                <span class="pane-meta">Incoming tender</span>
+              </div>
+              <div class="pane-body">
+                <div class="mail-subject" id="mock-subject"></div>
+                <div class="mail-from" id="mock-from"></div>
+                <p class="mail-text" id="mock-excerpt"></p>
+                <div class="file-chip file-chip-lg"><b>PDF</b> <span id="mock-pdf"></span></div>
+              </div>
+              <div class="pane-actions">
+                <button class="btn btn-primary" id="demo-send" type="button">Send to Tai <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+
+            <!-- Wire -->
+            <div class="demo-wire" aria-hidden="true">
+              <span class="demo-wire-line"><span class="demo-wire-spark"></span></span>
+            </div>
+
+            <!-- Tai pane -->
+            <div class="pane pane-tai">
+              <div class="pane-bar">
+                <span class="pane-app"><span class="pane-dot pane-dot-blue"></span>Tai TMS</span>
+                <span class="pane-meta">Shipment draft</span>
+              </div>
+              <div class="pane-body">
+                <div class="status" id="demo-status" role="status" aria-live="polite">Waiting for the broker to click Send to Tai</div>
+                <dl class="fields" id="mock-fields"></dl>
+              </div>
+              <div class="pane-actions">
+                <button class="btn btn-blue" id="demo-approve" type="button" disabled>Approve &amp; create in Tai</button>
+                <span class="pane-hint">Truckstop posting stays inside Tai.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="facts">
+          <div class="fact reveal">
+            <h3>Direct Tai Public API</h3>
+            <p>Creates the shipment through Tai's official Shipping API with the original PDF attached.</p>
+          </div>
+          <div class="fact reveal">
+            <h3>Built on your test site first</h3>
+            <p>Every field is proven on your Tai test environment before it touches a live load.</p>
+          </div>
+          <div class="fact reveal">
+            <h3>Truckstop stays in Tai</h3>
+            <p>Your brokers keep using Tai's built-in Truckstop connection. Nothing extra to manage.</p>
+          </div>
+          <div class="fact reveal">
+            <h3>A person approves every load</h3>
+            <p>No silent auto-booking. Missing details stay orange until a broker checks them.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALUES -->
+    <section class="section" id="values">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">How we work</p>
+          <h2>Five rules we build every connection by.</h2>
+        </div>
+
+        <div class="values">
+          <article class="value reveal">
+            <span class="value-num">01</span>
+            <h3>Simple first.</h3>
+            <p>If it needs a manual, it isn't done. One clear button beats ten settings screens.</p>
+          </article>
+          <article class="value reveal">
+            <span class="value-num">02</span>
+            <h3>Work with what you have.</h3>
+            <p>We connect to the tools your people already use every day. You don't have to switch systems.</p>
+          </article>
+          <article class="value reveal">
+            <span class="value-num">03</span>
+            <h3>People stay in control.</h3>
+            <p>Our software takes care of the repetitive typing. Your team makes every call and approval.</p>
+          </article>
+          <article class="value reveal">
+            <span class="value-num">04</span>
+            <h3>Prove it with numbers.</h3>
+            <p>We measure the hours saved from day one. If we don't deliver what we agreed on, you don't pay to continue.</p>
+          </article>
+          <article class="value reveal">
+            <span class="value-num">05</span>
+            <h3>Earn trust.</h3>
+            <p>We test on your sandbox first, protect your data, and tell you plainly what our software can and can't do.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PILOT + CALCULATOR -->
+    <section class="section section-tint" id="pilot">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Low-risk start</p>
+          <h2>Start with a 30-day pilot on one inbox.</h2>
+          <p class="section-lead">
+            No long contract and no guesswork. Pick one busy inbox, measure the hours saved in real
+            work, and decide with clear numbers in front of you.
+          </p>
+        </div>
+
+        <div class="pilot-grid">
+          <div class="card pilot-card reveal">
+            <h3>How the pilot works</h3>
+            <ul class="checks">
+              <li><strong>Sandbox first.</strong> Built and tested on Tai's test site with your real sample tenders before going live.</li>
+              <li><strong>One inbox.</strong> Set up for one broker or dispatch inbox, with no disruption to the rest of the floor.</li>
+              <li><strong>Simple pricing.</strong> A one-time setup fee plus a flat monthly subscription.</li>
+              <li><strong>Talk to the builder.</strong> You work directly with FewerScreen, never a support queue.</li>
+            </ul>
+            <div class="guarantee">
+              <strong>Our guarantee</strong>
+              <p>If Load Autofill doesn't save the time we agreed on during the pilot, you simply don't continue.</p>
+            </div>
+          </div>
+
+          <div class="card calc-card reveal">
+            <h3>Estimate the hours you'd get back</h3>
+            <p class="muted">Move the sliders to match your desk.</p>
+
+            <div class="calc-field">
+              <label for="calc-loads">Loads per person each day</label>
+              <output id="calc-loads-val" for="calc-loads">18</output>
+              <input id="calc-loads" type="range" min="4" max="60" value="18">
+            </div>
+            <div class="calc-field">
+              <label for="calc-mins">Minutes typing each load today</label>
+              <output id="calc-mins-val" for="calc-mins">6 min</output>
+              <input id="calc-mins" type="range" min="2" max="15" value="6">
+            </div>
+            <div class="calc-field">
+              <label for="calc-brokers">People entering loads</label>
+              <output id="calc-brokers-val" for="calc-brokers">4</output>
+              <input id="calc-brokers" type="range" min="1" max="25" value="4">
+            </div>
+
+            <div class="calc-result">
+              <div class="calc-big">
+                <strong id="calc-hours">126</strong>
+                <span>hours back each month</span>
+              </div>
+              <div class="calc-small">
+                <div><strong id="calc-days">15.8</strong><span>workdays</span></div>
+                <div><strong id="calc-entries">1,512</strong><span>loads / month</span></div>
+              </div>
+            </div>
+            <p class="calc-note">Assumes 21 workdays a month and about 1 minute for a person to check each filled-in load.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact reveal">
+          <div class="contact-copy">
+            <p class="kicker kicker-light">Let's connect your tools</p>
+            <h2>Ready for fewer screens and less typing?</h2>
+            <p>
+              Tell us which inbox and system take up the most time on your desk. We'll set up a
+              15-minute walkthrough and show you what a 30-day pilot would look like on your own
+              workflow.
+            </p>
+            <a class="contact-mail" href="mailto:hello@fewerscreen.net">hello@fewerscreen.net</a>
+          </div>
+
+          <form class="form" id="pilot-form">
+            <div class="form-row">
+              <label>Your name<input name="name" type="text" autocomplete="name" placeholder="Jordan Miller" required></label>
+              <label>Company<input name="company" type="text" autocomplete="organization" placeholder="Heartland Freight"></label>
+            </div>
+            <label>Work email<input name="email" type="email" autocomplete="email" placeholder="jordan@company.com" required></label>
+            <label>What do you want to connect?<textarea name="notes" rows="3" placeholder="Example: Outlook tender emails and PDFs into Descartes Tai TMS"></textarea></label>
+            <button class="btn btn-primary btn-block" type="submit">Request a pilot walkthrough</button>
+            <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand brand-sm"><svg class="brand-mark" viewBox="6 24 66 50" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M39 34V64H62" stroke="#6AA6EC" stroke-width="4.2"/><path d="M16 34H62" stroke="#257DE0" stroke-width="5"/></g><circle cx="16" cy="34" r="7.2" fill="#132238"/><circle cx="62" cy="34" r="7.2" fill="#257DE0"/><circle cx="62" cy="64" r="7.2" fill="#FF6A2B"/></svg><span class="brand-name">Fewer<span>Screen</span></span></span>
+        <span>Less typing. More business.</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#how">How it works</a>
+        <a href="#load-autofill">Load Autofill</a>
+        <a href="#values">How we work</a>
+        <a href="#pilot">Pilot</a>
+        <a href="mailto:hello@fewerscreen.net">hello@fewerscreen.net</a>
+      </nav>
+      <p class="footer-copy">© 2026 FewerScreen · fewerscreen.net</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
