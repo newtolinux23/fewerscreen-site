@@ -230,20 +230,58 @@
     recalc();
   }
 
-  /* ---------- Contact form → opens the visitor's email app ---------- */
+  /* ---------- Contact form → saved to Supabase (table public.fs_leads) ---------- */
+  // The publishable key is public by design: row-level security only lets it INSERT into fs_leads.
+  const LEADS_URL = 'https://yxpjitdqqodfyqxvwglv.supabase.co/rest/v1/fs_leads';
+  const LEADS_KEY = 'sb_publishable_jibRZ8TZlJvnEJGABG_Vbg_GGYHUhcg';
+
   const form = $('pilot-form');
   const feedback = $('form-feedback');
   if (form && feedback) {
-    form.addEventListener('submit', (e) => {
+    const button = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const d = new FormData(form);
       const get = (k) => String(d.get(k) || '').trim();
-      const subject = encodeURIComponent(`Pilot walkthrough: ${get('company') || get('name')}`);
-      const body = encodeURIComponent(
-        `Name: ${get('name')}\nCompany: ${get('company')}\nEmail: ${get('email')}\n\nWhat we want to connect:\n${get('notes')}\n`
-      );
-      feedback.textContent = 'Opening your email app… If nothing happens, write to hello@fewerscreen.com.';
-      window.location.href = `mailto:hello@fewerscreen.com?subject=${subject}&body=${body}`;
+
+      // Bots fill the hidden "website" field; people never see it.
+      if (get('website')) { form.reset(); feedback.textContent = 'Thanks! We\'ll be in touch within one business day.'; return; }
+
+      const lead = {
+        name: get('name').slice(0, 120),
+        company: get('company').slice(0, 160) || null,
+        email: get('email').slice(0, 254),
+        notes: get('notes').slice(0, 4000) || null,
+        page: location.href.slice(0, 500),
+        user_agent: navigator.userAgent.slice(0, 500)
+      };
+
+      button.disabled = true;
+      button.textContent = 'Sending…';
+      feedback.className = 'form-feedback';
+      feedback.textContent = '';
+
+      try {
+        const res = await fetch(LEADS_URL, {
+          method: 'POST',
+          headers: {
+            apikey: LEADS_KEY,
+            'Content-Type': 'application/json',
+            Prefer: 'return=minimal'
+          },
+          body: JSON.stringify(lead)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        form.reset();
+        feedback.className = 'form-feedback is-ok';
+        feedback.textContent = `Thanks, ${lead.name.split(' ')[0]}! We got your request and will reply within one business day.`;
+        button.textContent = 'Request sent ✓';
+      } catch (err) {
+        feedback.className = 'form-feedback is-error';
+        feedback.innerHTML = 'Sorry, that didn\'t go through. Please try again, or email us at <a href="mailto:hello@fewerscreen.com">hello@fewerscreen.com</a>.';
+        button.disabled = false;
+        button.textContent = 'Request a pilot walkthrough';
+      }
     });
   }
 })();

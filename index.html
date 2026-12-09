@@ -341,11 +341,12 @@
 
           <form class="form" id="pilot-form">
             <div class="form-row">
-              <label>Your name<input name="name" type="text" autocomplete="name" placeholder="Jordan Miller" required></label>
-              <label>Company<input name="company" type="text" autocomplete="organization" placeholder="Heartland Freight"></label>
+              <label>Your name<input name="name" type="text" autocomplete="name" placeholder="Jordan Miller" maxlength="120" required></label>
+              <label>Company<input name="company" type="text" autocomplete="organization" placeholder="Heartland Freight" maxlength="160"></label>
             </div>
-            <label>Work email<input name="email" type="email" autocomplete="email" placeholder="jordan@company.com" required></label>
-            <label>What do you want to connect?<textarea name="notes" rows="3" placeholder="Example: Outlook tender emails and PDFs into Descartes Tai TMS"></textarea></label>
+            <label>Work email<input name="email" type="email" autocomplete="email" placeholder="jordan@company.com" maxlength="254" required></label>
+            <label>What do you want to connect?<textarea name="notes" rows="3" maxlength="4000" placeholder="Example: Outlook tender emails and PDFs into Descartes Tai TMS"></textarea></label>
+            <div class="hp" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
             <button class="btn btn-primary btn-block" type="submit">Request a pilot walkthrough</button>
             <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
           </form>

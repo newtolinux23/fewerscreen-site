@@ -1143,3 +1143,10 @@ input[type="range"]:focus-visible { outline-offset: 6px; }
 .brand-name span { color: var(--blue); }
 .brand-sm .brand-mark { width: 28px; }
 .brand-sm .brand-name { font-size: 18px; }
+
+/* Contact form states + spam honeypot */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form { position: relative; }
+.form-feedback.is-ok { color: #157149; background: var(--green-tint); padding: 12px 14px; border-radius: 12px; font-weight: 500; }
+.form-feedback.is-error { color: var(--orange-ink); background: var(--orange-tint); padding: 12px 14px; border-radius: 12px; }
+.form .btn:disabled { opacity: .75; cursor: default; }
