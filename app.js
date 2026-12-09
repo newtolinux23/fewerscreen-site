@@ -1,4 +1,4 @@
-/* FewerScreen · fewerscreen.net — small, dependency-free page script */
+/* FewerScreen · fewerscreen.com — small, dependency-free page script */
 (function () {
   'use strict';
 
@@ -242,8 +242,8 @@
       const body = encodeURIComponent(
         `Name: ${get('name')}\nCompany: ${get('company')}\nEmail: ${get('email')}\n\nWhat we want to connect:\n${get('notes')}\n`
       );
-      feedback.textContent = 'Opening your email app… If nothing happens, write to hello@fewerscreen.net.';
-      window.location.href = `mailto:hello@fewerscreen.net?subject=${subject}&body=${body}`;
+      feedback.textContent = 'Opening your email app… If nothing happens, write to hello@fewerscreen.com.';
+      window.location.href = `mailto:hello@fewerscreen.com?subject=${subject}&body=${body}`;
     });
   }
 })();

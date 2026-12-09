@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fewerscreen.net/sitemap.xml
+Sitemap: https://fewerscreen.com/sitemap.xml
