@@ -3,20 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FewerScreen — Fewer screens. Your systems, simply connected.</title>
-  <meta name="description" content="FewerScreen connects the tools businesses already use so information moves on its own. Featuring Load Autofill for freight brokerages using Outlook and Descartes Tai TMS.">
-  <meta property="og:title" content="FewerScreen — Fewer screens. Your systems, simply connected.">
-  <meta property="og:description" content="Less typing. More business.">
+  <title>FewerScreen | Fewer screens. More business.</title>
+  <meta name="description" content="FewerScreen is the outsourced IT partner for growing companies. We connect the tools your team already uses and build the dashboards, TV boards and phone apps people actually open. Live today for freight brokerages, delivery contractors and multi-club gyms.">
+  <meta property="og:title" content="FewerScreen | Fewer screens. More business.">
+  <meta property="og:description" content="We connect the tools you already use and build the screens your team actually opens. We sell results, not software.">
   <meta property="og:url" content="https://fewerscreen.com">
   <meta property="og:type" content="website">
-
+  <meta property="og:image" content="https://fewerscreen.com/img/desk-tv.webp">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <meta name="theme-color" content="#ffffff">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
@@ -24,7 +23,6 @@
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-
   <header class="nav" id="top">
     <div class="container nav-inner">
       <a class="brand" href="#top" aria-label="FewerScreen home">
@@ -34,11 +32,11 @@
         <span></span><span></span>
       </button>
       <nav class="nav-links" id="nav-links" aria-label="Main">
-        <a href="#how">How it works</a>
-        <a href="#load-autofill">Load Autofill</a>
+        <a href="#products">What we've built</a>
+        <a href="#industries">Industries</a>
         <a href="#values">How we work</a>
         <a href="#pilot">Pilot</a>
-        <a class="btn btn-dark btn-sm" href="#contact">Start a pilot</a>
+        <a class="btn btn-dark btn-sm" href="#contact">Book a walkthrough</a>
       </nav>
     </div>
   </header>
@@ -48,93 +46,126 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="dot dot-orange"></span>Now piloting with freight brokerages</p>
-          <h1>Fewer screens.<br><span class="accent">Your systems, simply connected.</span></h1>
+          <p class="eyebrow"><span class="dot dot-orange"></span>Your outsourced IT partner</p>
+          <h1>Fewer screens.<br><span class="accent">More business.</span></h1>
           <p class="lead">
-            FewerScreen connects the tools your team already uses, so information moves on its own
-            and people can focus on serving customers and growing the business.
+            We connect the tools your team already uses, like Outlook, your TMS, your daily reports
+            and your spreadsheets, and build the screens your people actually open: live dashboards,
+            office TV boards and phone apps. We sell results, not software.
           </p>
           <div class="actions">
-            <a class="btn btn-primary" href="#load-autofill">See Load Autofill work</a>
-            <a class="btn btn-ghost" href="#pilot">How the 30-day pilot works <span aria-hidden="true">→</span></a>
+            <a class="btn btn-primary" href="#products">See what we've built</a>
+            <a class="btn btn-ghost" href="#contact">Book a 15-minute walkthrough <span aria-hidden="true">→</span></a>
           </div>
           <ul class="hero-points">
-            <li><strong>One click</strong> from an Outlook email to a ready draft in Tai</li>
-            <li><strong>Human approved</strong>: nothing is created until your team says so</li>
+            <li><strong>Running today</strong> for freight brokerages, delivery contractors and multi-club gyms</li>
+            <li><strong>No new system to learn.</strong> We plug into what you already have</li>
+            <li><strong>One partner</strong> who builds it, sets it up and answers the phone</li>
           </ul>
         </div>
 
-        <!-- Product illustration: Outlook email → wire → Tai draft -->
-        <div class="hero-visual" aria-hidden="true">
-          <div class="mock mock-mail">
-            <div class="mock-bar"><span class="mock-app">Outlook</span><span class="mock-meta">Inbox</span></div>
-            <div class="mail-head">
-              <div class="avatar">PF</div>
-              <div>
-                <div class="mail-from-line">Peachtree Foods</div>
-                <div class="mail-subj-line">Load: Atlanta, GA → Charlotte, NC</div>
-              </div>
-            </div>
-            <div class="skeleton"><i style="width:92%"></i><i style="width:78%"></i><i style="width:64%"></i></div>
-            <div class="mail-foot">
-              <span class="file-chip"><b>PDF</b> BOL_Draft_774.pdf</span>
-              <span class="send-chip">Send to Tai</span>
-            </div>
-          </div>
-
-          <svg class="hero-wire" viewBox="0 0 100 100" preserveAspectRatio="none">
-            <path class="wire-base" d="M 0 0 V 100 H 100" />
-            <path class="wire-flow" d="M 0 0 V 100 H 100" />
-          </svg>
-          <span class="node node-white"></span>
-          <span class="node node-blue"></span>
-          <span class="node node-orange"></span>
-
-          <div class="mock mock-tai">
-            <div class="mock-bar"><span class="mock-app">Tai TMS</span><span class="mock-meta">New shipment · draft</span></div>
-            <dl class="mini-fields">
-              <div><dt>Origin</dt><dd>Atlanta, GA 30318</dd></div>
-              <div><dt>Destination</dt><dd>Charlotte, NC 28208</dd></div>
-              <div><dt>Equipment</dt><dd>53′ Reefer · 36°F</dd></div>
-              <div class="is-missing"><dt>Weight</dt><dd>Missing: please check</dd></div>
-              <div><dt>Pickup</dt><dd>Fri 07:00–10:00</dd></div>
-            </dl>
-            <div class="mini-approve">Approve &amp; create</div>
-          </div>
+        <div class="hero-shots reveal" aria-hidden="true">
+          <figure class="shot shot-back"><img src="img/fitness-dashboard.webp" width="1400" height="875" alt=""></figure>
+          <figure class="shot shot-mid"><img src="img/ops-live-report.webp" width="1400" height="875" alt=""></figure>
+          <figure class="shot shot-front"><img src="img/desk-tv.webp" width="1400" height="788" alt=""></figure>
+          <span class="shot-tag tag-a"><span class="live-dot"></span>Live on the office TV</span>
+          <span class="shot-tag tag-b">Works on any phone</span>
         </div>
       </div>
     </section>
 
-    <!-- HOW IT WORKS -->
-    <section class="section" id="how">
+    <!-- OUTCOMES STRIP -->
+    <section class="outcomes" aria-label="What owners get">
+      <div class="container outcomes-grid">
+        <div class="outcome reveal"><strong>One screen</strong><span>for the whole day, instead of five tabs and a notebook</span></div>
+        <div class="outcome reveal"><strong>Live numbers</strong><span>on the office TV and the owner's phone, refreshed all day</span></div>
+        <div class="outcome reveal"><strong>Less typing</strong><span>reports and emails you already get become updates on their own</span></div>
+        <div class="outcome reveal"><strong>Weeks, not months</strong><span>built on your real data and tested before anyone relies on it</span></div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="section" id="products">
       <div class="container">
         <div class="section-head reveal">
-          <p class="kicker">What FewerScreen does</p>
-          <h2>Stop copying the same details from one screen to another.</h2>
+          <p class="kicker">What we've built</p>
+          <h2>Real apps, running real businesses today.</h2>
           <p class="section-lead">
-            We build simple software that takes repetitive typing off your team's hands. We don't ask
-            your business to replace its systems. We connect them, starting with the single task
-            that wastes the most hours every week.
+            Each one started with an owner's biggest daily headache. Every screenshot below is from
+            the working app, shown with sample data.
           </p>
         </div>
 
-        <ol class="steps">
-          <li class="step reveal">
-            <span class="step-node node-white-ring">1</span>
-            <h3>Keep the tools you already know</h3>
-            <p>No big migration and no new system to learn. FewerScreen connects to the inbox and software your team works in every day.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step-node node-orange-fill">2</span>
-            <h3>See what's missing at a glance</h3>
-            <p>When an email or PDF leaves out a weight, pickup time or reference number, it's flagged in orange so nothing slips through.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step-node node-blue-fill">3</span>
-            <h3>Your people stay in control</h3>
-            <p>FewerScreen fills in the form. A real person on your team reviews and approves every record before it goes live.</p>
-          </li>
-        </ol>
+        <!-- Sales Desk -->
+        <article class="product reveal" id="sales-desk">
+          <div class="product-copy">
+            <span class="product-tag">Freight brokerages</span>
+            <h3>Sales Desk</h3>
+            <p class="product-lead">A sales floor in one place. Reps see who to call next, owners see every number live, and the office TV keeps the whole team on pace.</p>
+            <ul class="ticks">
+              <li><strong>Pipeline and follow-ups</strong> for every shipper, with tabs for contacts, lanes, notes and loads</li>
+              <li><strong>Quotes in minutes:</strong> paste the shipper's email and the lane, weight and dates fill in, with a legal-load check</li>
+              <li><strong>Rate check</strong> shows what won and lost on that lane before you send a price</li>
+              <li><strong>Carrier ratings</strong>, loads, margin and quote sheets as a PDF</li>
+              <li><strong>Team chat and approvals</strong> so a rep can get a yes from management without leaving the desk</li>
+              <li><strong>Office TV board</strong> with calls, quotes, loads booked and margin, all day</li>
+            </ul>
+            <div class="product-actions">
+              <a class="btn btn-primary" href="#contact">Ask for a walkthrough</a>
+            </div>
+          </div>
+          <div class="product-media">
+            <figure class="frame"><img src="img/desk-tv.webp" width="1400" height="788" alt="Sales floor TV board with calls, quotes, loads booked, margin and a rep leaderboard (sample data)" loading="lazy"></figure>
+            <figure class="frame frame-inset"><img src="img/desk-quote.webp" width="1400" height="1170" alt="Quote screen with shipper request, load details, price and lane rate check (sample data)" loading="lazy"></figure>
+          </div>
+        </article>
+
+        <!-- Terminal Ops -->
+        <article class="product product-flip reveal" id="terminal-ops">
+          <div class="product-copy">
+            <span class="product-tag tag-teal">Delivery contractors</span>
+            <h3>Terminal Ops</h3>
+            <p class="product-lead">Runs a package delivery terminal from one app: who is on which route, how service looks today, and which pickups are about to close.</p>
+            <ul class="ticks">
+              <li><strong>Live dashboard and TV mode</strong> for service, stops left, misloads and the best drivers this week</li>
+              <li><strong>Live report link</strong> owners open on their phone, refreshed every two minutes across every terminal</li>
+              <li><strong>Route stop lists</strong> for drivers with maps, pickup windows and alarms before a pickup closes</li>
+              <li><strong>Driver scores</strong> built from the daily reports and GroundCloud files you already download</li>
+              <li><strong>Schedules, fleet, safety talks</strong> in English and Spanish, complaints, hiring and onboarding</li>
+              <li><strong>Team chat</strong> with phone alerts for managers</li>
+            </ul>
+            <div class="product-actions">
+              <a class="btn btn-primary" href="https://ops.fewerscreen.com/?demo=1" target="_blank" rel="noopener">Try the demo <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-ghost" href="https://ops.fewerscreen.com/report/#demo" target="_blank" rel="noopener">See a sample live report <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="product-media">
+            <figure class="frame frame-dark"><img src="img/ops-live-report.webp" width="1400" height="875" alt="Live report showing all stops done across the company, pickups and open complaints (sample data)" loading="lazy"></figure>
+            <figure class="frame frame-inset frame-dark"><img src="img/ops-hero.webp" width="1400" height="448" alt="Terminal Ops home screen with a 3D view of today's routes and coverage (sample data)" loading="lazy"></figure>
+          </div>
+        </article>
+
+        <!-- Fitness Ops -->
+        <article class="product reveal" id="fitness-ops">
+          <div class="product-copy">
+            <span class="product-tag tag-violet">Multi-club gyms</span>
+            <h3>Fitness Ops Console</h3>
+            <p class="product-lead">Every club, area and region on one screen, so owners know by 8 a.m. what happened yesterday and who needs a call today.</p>
+            <ul class="ticks">
+              <li><strong>Daily dashboard</strong> with joins, cancellations, check-ins, revenue and month-end pace</li>
+              <li><strong>Trainer performance,</strong> sessions, 1-on-1s and a leaderboard</li>
+              <li><strong>Retention call lists</strong> for members at risk, failed payments and personal training win-backs</li>
+              <li><strong>Fitness assessments and member surveys</strong>, with a monthly raffle to keep answers coming</li>
+              <li><strong>Monthly club reports</strong>, goals and a boardroom view for owners</li>
+            </ul>
+            <div class="product-actions">
+              <a class="btn btn-primary" href="https://fitness.fewerscreen.com/" target="_blank" rel="noopener">Try the demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="product-media">
+            <figure class="frame"><img src="img/fitness-dashboard.webp" width="1400" height="875" alt="Fitness Ops dashboard with yesterday's members, assessments, revenue and month-end pace gauges (sample data)" loading="lazy"></figure>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -142,8 +173,8 @@
     <section class="section section-dark" id="load-autofill">
       <div class="container">
         <div class="section-head reveal">
-          <p class="kicker kicker-light">Featured product · Freight brokerages</p>
-          <h2>Load Autofill for Outlook &amp; Descartes Tai TMS</h2>
+          <p class="kicker kicker-light">Load Autofill · Freight brokerages</p>
+          <h2>Load Autofill: Outlook email to a Tai draft in one click</h2>
           <p class="section-lead">
             Today, brokers retype shipment tenders from emails and PDFs into Tai by hand. With Load
             Autofill: open the email, click <strong>Send to Tai</strong>, check the draft, approve.
@@ -223,6 +254,85 @@
       </div>
     </section>
 
+    <!-- MORE -->
+    <section class="section section-tint" id="more">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Also from FewerScreen</p>
+          <h2>More ways we help companies grow.</h2>
+        </div>
+        <div class="more-grid">
+          <article class="more-card reveal">
+            <span class="solution-tag">Lead lists</span>
+            <h3>Researched leads for your market</h3>
+            <p>Real companies that fit your customer profile, with the decision maker, website, phone and verified email where we can find one. Delivered as a spreadsheet or loaded straight into your Sales Desk.</p>
+            <a class="more-link" href="#contact">Ask for a sample list <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="more-card reveal">
+            <span class="solution-tag tag-orange">Home Quotes</span>
+            <h3>Homeowner leads for local trades</h3>
+            <p>FewerScreen Home Quotes collects plumbing, electrical and heating and air requests from homeowners and passes each one to a local pro, fast.</p>
+            <a class="more-link" href="https://quotes.fewerscreen.com/" target="_blank" rel="noopener">Visit Home Quotes <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="more-card reveal">
+            <span class="solution-tag">Custom connections</span>
+            <h3>Your tools, talking to each other</h3>
+            <p>Emails, PDFs and report exports become records in the software you already run, with daily summaries in your inbox. We start with the task that wastes the most hours.</p>
+            <a class="more-link" href="#contact">Tell us what you retype <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+        <div class="works-with reveal">
+          <p>Works alongside the tools you already have</p>
+          <ul>
+            <li>Outlook &amp; Gmail</li>
+            <li>Descartes Tai TMS</li>
+            <li>Truckstop</li>
+            <li>Delivery service reports</li>
+            <li>GroundCloud</li>
+            <li>Excel &amp; CSV exports</li>
+            <li>Text messages</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- INDUSTRIES -->
+    <section class="section" id="industries">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Industries</p>
+          <h2>Built for how your business already works.</h2>
+          <p class="section-lead">We learn your workflow first, then connect it. Here's where we're running today.</p>
+        </div>
+        <div class="industries">
+          <a class="industry reveal" href="#sales-desk">
+            <h3>Freight brokerages</h3>
+            <p>Sales Desk, Load Autofill and researched shipper lists.</p>
+          </a>
+          <a class="industry reveal" href="#terminal-ops">
+            <h3>Delivery contractors</h3>
+            <p>Terminal Ops for routes, service, drivers and fleet.</p>
+          </a>
+          <a class="industry reveal" href="#fitness-ops">
+            <h3>Gyms &amp; fitness clubs</h3>
+            <p>Fitness Ops Console for clubs, trainers and members.</p>
+          </a>
+          <a class="industry reveal" href="#more">
+            <h3>Home services &amp; trades</h3>
+            <p>Homeowner leads through Home Quotes, plus fast follow-up.</p>
+          </a>
+          <a class="industry reveal" href="#more">
+            <h3>B2B sales teams</h3>
+            <p>Lead lists and a simple pipeline your reps will use.</p>
+          </a>
+          <a class="industry industry-other reveal" href="#contact">
+            <h3>Don't see yours?</h3>
+            <p>If your team retypes the same details every day, we can likely help.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- VALUES -->
     <section class="section" id="values">
       <div class="container">
@@ -261,66 +371,35 @@
       </div>
     </section>
 
-    <!-- PILOT + CALCULATOR -->
+    <!-- PILOT -->
     <section class="section section-tint" id="pilot">
       <div class="container">
         <div class="section-head reveal">
           <p class="kicker">Low-risk start</p>
-          <h2>Start with a 30-day pilot on one inbox.</h2>
+          <h2>Start with a 30-day pilot.</h2>
           <p class="section-lead">
-            No long contract and no guesswork. Pick one busy inbox, measure the hours saved in real
-            work, and decide with clear numbers in front of you.
+            No long contract and no guesswork. We pick one problem together, set it up on your real
+            data and measure the result. You decide with clear numbers in front of you.
           </p>
         </div>
-
-        <div class="pilot-grid">
-          <div class="card pilot-card reveal">
-            <h3>How the pilot works</h3>
-            <ul class="checks">
-              <li><strong>Sandbox first.</strong> Built and tested on Tai's test site with your real sample tenders before going live.</li>
-              <li><strong>One inbox.</strong> Set up for one broker or dispatch inbox, with no disruption to the rest of the floor.</li>
-              <li><strong>Simple pricing.</strong> A one-time setup fee plus a flat monthly subscription.</li>
-              <li><strong>Talk to the builder.</strong> You work directly with FewerScreen, never a support queue.</li>
-            </ul>
-            <div class="guarantee">
-              <strong>Our guarantee</strong>
-              <p>If Load Autofill doesn't save the time we agreed on during the pilot, you simply don't continue.</p>
-            </div>
+        <div class="pilot-steps">
+          <div class="card reveal">
+            <span class="step-num">1</span>
+            <h3>15-minute walkthrough</h3>
+            <p>You show us the screens and reports your team works in today. We point out where the hours go.</p>
           </div>
-
-          <div class="card calc-card reveal">
-            <h3>Estimate the hours you'd get back</h3>
-            <p class="muted">Move the sliders to match your desk.</p>
-
-            <div class="calc-field">
-              <label for="calc-loads">Loads per person each day</label>
-              <output id="calc-loads-val" for="calc-loads">18</output>
-              <input id="calc-loads" type="range" min="4" max="60" value="18">
-            </div>
-            <div class="calc-field">
-              <label for="calc-mins">Minutes typing each load today</label>
-              <output id="calc-mins-val" for="calc-mins">6 min</output>
-              <input id="calc-mins" type="range" min="2" max="15" value="6">
-            </div>
-            <div class="calc-field">
-              <label for="calc-brokers">People entering loads</label>
-              <output id="calc-brokers-val" for="calc-brokers">4</output>
-              <input id="calc-brokers" type="range" min="1" max="25" value="4">
-            </div>
-
-            <div class="calc-result">
-              <div class="calc-big">
-                <strong id="calc-hours">126</strong>
-                <span>hours back each month</span>
-              </div>
-              <div class="calc-small">
-                <div><strong id="calc-days">15.8</strong><span>workdays</span></div>
-                <div><strong id="calc-entries">1,512</strong><span>loads / month</span></div>
-              </div>
-            </div>
-            <p class="calc-note">Assumes 21 workdays a month and about 1 minute for a person to check each filled-in load.</p>
+          <div class="card reveal">
+            <span class="step-num">2</span>
+            <h3>Built on your data</h3>
+            <p>We set it up for one team or one location and test it before anyone depends on it.</p>
+          </div>
+          <div class="card reveal">
+            <span class="step-num">3</span>
+            <h3>Measure, then decide</h3>
+            <p>After 30 days we look at the numbers together. If it didn't deliver what we agreed on, you don't continue.</p>
           </div>
         </div>
+        <p class="pilot-note reveal">Simple pricing: a one-time setup plus a flat monthly fee. You always talk to the person who built it, never a support queue.</p>
       </div>
     </section>
 
@@ -329,25 +408,36 @@
       <div class="container">
         <div class="contact reveal">
           <div class="contact-copy">
-            <p class="kicker kicker-light">Let's connect your tools</p>
+            <p class="kicker kicker-light">Let's talk</p>
             <h2>Ready for fewer screens and less typing?</h2>
             <p>
-              Tell us which inbox and system take up the most time on your desk. We'll set up a
-              15-minute walkthrough and show you what a 30-day pilot would look like on your own
-              workflow.
+              Tell us which part of the day takes your team the most time. We'll set up a
+              15-minute walkthrough and show you what a 30-day pilot would look like for your business.
             </p>
             <a class="contact-mail" href="mailto:hello@fewerscreen.com">hello@fewerscreen.com</a>
           </div>
-
           <form class="form" id="pilot-form">
             <div class="form-row">
               <label>Your name<input name="name" type="text" autocomplete="name" placeholder="Jordan Miller" maxlength="120" required></label>
-              <label>Company<input name="company" type="text" autocomplete="organization" placeholder="Heartland Freight" maxlength="160"></label>
+              <label>Company<input name="company" type="text" autocomplete="organization" placeholder="Your company" maxlength="160"></label>
             </div>
-            <label>Work email<input name="email" type="email" autocomplete="email" placeholder="jordan@company.com" maxlength="254" required></label>
-            <label>What do you want to connect?<textarea name="notes" rows="3" maxlength="4000" placeholder="Example: Outlook tender emails and PDFs into Descartes Tai TMS"></textarea></label>
+            <div class="form-row">
+              <label>Work email<input name="email" type="email" autocomplete="email" placeholder="jordan@company.com" maxlength="254" required></label>
+              <label>Industry
+                <select name="industry">
+                  <option value="">Choose one</option>
+                  <option>Freight brokerage</option>
+                  <option>Delivery contractor</option>
+                  <option>Gym or fitness club</option>
+                  <option>Home services or trades</option>
+                  <option>B2B sales team</option>
+                  <option>Other</option>
+                </select>
+              </label>
+            </div>
+            <label>What takes the most time today?<textarea name="notes" rows="3" maxlength="4000" placeholder="Example: we retype tender emails into our TMS, or our owners can't see daily numbers until Monday"></textarea></label>
             <div class="hp" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
-            <button class="btn btn-primary btn-block" type="submit">Request a pilot walkthrough</button>
+            <button class="btn btn-primary btn-block" type="submit">Request a walkthrough</button>
             <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -362,10 +452,10 @@
         <span>Less typing. More business.</span>
       </div>
       <nav class="footer-links" aria-label="Footer">
-        <a href="#how">How it works</a>
+        <a href="#sales-desk">Sales Desk</a>
+        <a href="#terminal-ops">Terminal Ops</a>
+        <a href="#fitness-ops">Fitness Ops</a>
         <a href="#load-autofill">Load Autofill</a>
-        <a href="#values">How we work</a>
-        <a href="#pilot">Pilot</a>
         <a href="mailto:hello@fewerscreen.com">hello@fewerscreen.com</a>
       </nav>
       <p class="footer-copy">© 2026 FewerScreen · fewerscreen.com</p>
