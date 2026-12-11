@@ -1268,3 +1268,4 @@ input[type="range"]:focus-visible { outline-offset: 6px; }
 @media (prefers-reduced-motion: reduce) {
   .js .hero-shots .shot { opacity: 1; translate: none; }
 }
+.section-products-2 .container > .product:first-child { border-top: 0; padding-top: 0; }
