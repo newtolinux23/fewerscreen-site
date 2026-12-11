@@ -290,7 +290,7 @@
 (() => {
   const links = [...document.querySelectorAll('.jump')];
   if (!links.length || !('IntersectionObserver' in window)) return;
-  const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+  const byId = new Map(links.flatMap((a) => [[a.getAttribute('href').slice(1), a], ...(a.dataset.also ? a.dataset.also.split(' ').map((id) => [id, a]) : [])]));
   const seen = new Map();
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => seen.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0));

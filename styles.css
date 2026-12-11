@@ -1329,3 +1329,9 @@ main { overflow-x: clip; }
   .jump-label { display: none; }
   .jump { padding: 7px 12px; font-size: 13.5px; }
 }
+/* Autofill demo is part of the Broker Sales Desk (01) */
+.num-desk { color: #ff8a57; }
+#load-autofill { border-top: 0; }
+.theme-desk::before { border-bottom: 0; }
+#load-autofill::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: #ff6a2b; }
+#load-autofill { position: relative; }
