@@ -1269,3 +1269,63 @@ input[type="range"]:focus-visible { outline-offset: 6px; }
   .js .hero-shots .shot { opacity: 1; translate: none; }
 }
 .section-products-2 .container > .product:first-child { border-top: 0; padding-top: 0; }
+
+/* ==========================================================================
+   Offering themes + jump bar
+   ========================================================================== */
+html { scroll-padding-top: 140px; }
+main { overflow-x: clip; }
+
+.jumpbar { position: sticky; top: 68px; z-index: 40; background: rgba(255, 255, 255, .9);
+  backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--line); }
+.jumpbar-inner { display: flex; align-items: center; gap: 8px; padding: 10px 0; overflow-x: auto; scrollbar-width: none; }
+.jumpbar-inner::-webkit-scrollbar { display: none; }
+.jump-label { flex: none; margin-right: 6px; font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--slate); }
+.jump { --c: var(--blue); flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px; border-radius: 999px;
+  border: 1px solid var(--line-2); background: #fff; color: var(--navy); font-weight: 600; font-size: 14px; text-decoration: none;
+  transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease); }
+.jump:hover { border-color: var(--c); transform: translateY(-1px); }
+.jump-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.jump.is-active { background: var(--c); border-color: var(--c); color: #fff; }
+.jump.is-active .jump-dot { background: #fff; }
+.jump-desk { --c: #ff6a2b; }
+.jump-auto { --c: #257de0; }
+.jump-ops { --c: #0f9d8a; }
+.jump-fit { --c: #6d4ae0; }
+.jump-more { --c: #132238; }
+
+/* Each offering gets its own full-width colour band */
+.product.theme-desk, .product.theme-ops, .product.theme-fit { position: relative; isolation: isolate; border-top: 0; padding: 88px 0; }
+.product[class*="theme-"]::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%);
+  background: var(--band); border-top: 4px solid var(--acc); }
+.product[class*="theme-"]::after { content: ""; position: absolute; z-index: -1; width: 620px; height: 620px; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--glow), transparent); top: -120px; right: -220px; pointer-events: none; }
+.product-flip[class*="theme-"]::after { right: auto; left: -220px; }
+.theme-desk { --acc: #ff6a2b; --band: linear-gradient(180deg, #fff6f0, #fff 85%); --glow: rgba(255, 106, 43, .16); --tick: #fff0e7; }
+.theme-ops  { --acc: #0f9d8a; --band: linear-gradient(180deg, #eaf8f5, #f6fcfb 85%); --glow: rgba(15, 157, 138, .16); --tick: #dcf4ef; }
+.theme-fit  { --acc: #6d4ae0; --band: linear-gradient(180deg, #f3effe, #faf8ff 85%); --glow: rgba(109, 74, 224, .16); --tick: #ebe4fd; }
+.section-head + .product.theme-desk { padding-top: 88px; margin-top: 24px; }
+#products { padding-bottom: 0; }
+.section-products-2 { padding: 0; }
+.section-products-2 .container > .product:first-child { padding-top: 88px; }
+.theme-desk .product-tag { background: #ffe9dc; color: var(--orange-ink); }
+.product[class*="theme-"] h3 { color: var(--navy); }
+.product[class*="theme-"] .ticks li::before { background: var(--tick); }
+.product[class*="theme-"] .ticks li::after { border-color: var(--acc); }
+.theme-ops .btn-primary { background: var(--acc); box-shadow: 0 10px 24px -10px rgba(15, 157, 138, .6); }
+.theme-fit .btn-primary { background: var(--acc); box-shadow: 0 10px 24px -10px rgba(109, 74, 224, .6); }
+.theme-ops .btn-primary:hover, .theme-fit .btn-primary:hover { filter: brightness(1.08); }
+.product-num { display: inline-block; margin-right: 10px; font: 700 14px/1 var(--font-display); color: var(--acc, var(--blue)); letter-spacing: .02em; vertical-align: middle; }
+.product-num::after { content: ""; display: inline-block; width: 22px; height: 2px; margin-left: 10px; vertical-align: middle; background: currentColor; opacity: .5; }
+.num-light { color: var(--blue-soft); }
+#load-autofill { border-top: 4px solid var(--blue); }
+
+@media (max-width: 860px) {
+  .jumpbar { top: 68px; }
+  .product.theme-desk, .product.theme-ops, .product.theme-fit, .section-products-2 .container > .product:first-child { padding: 60px 0; }
+}
+@media (max-width: 600px) {
+  .jump-label { display: none; }
+  .jump { padding: 7px 12px; font-size: 13.5px; }
+}

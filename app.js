@@ -285,3 +285,20 @@
     });
   }
 })();
+
+/* Jump bar: highlight the offering in view */
+(() => {
+  const links = [...document.querySelectorAll('.jump')];
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+  const seen = new Map();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => seen.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0));
+    let best = null, top = 0;
+    seen.forEach((r, id) => { if (r > top) { top = r; best = id; } });
+    links.forEach((a) => a.classList.toggle('is-active', a === byId.get(best)));
+    const act = byId.get(best);
+    if (act) { const bar = act.parentElement; const x = act.offsetLeft - bar.clientWidth / 2 + act.clientWidth / 2; bar.scrollTo({ left: Math.max(0, x), behavior: 'smooth' }); }
+  }, { rootMargin: '-140px 0px -40% 0px', threshold: [0, .1, .25, .5, .75, 1] });
+  byId.forEach((a, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+})();
