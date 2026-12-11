@@ -251,7 +251,7 @@
         name: get('name').slice(0, 120),
         company: get('company').slice(0, 160) || null,
         email: get('email').slice(0, 254),
-        notes: get('notes').slice(0, 4000) || null,
+        notes: ([get('industry') && `Industry: ${get('industry')}`, get('notes')].filter(Boolean).join('\n')).slice(0, 4000) || null,
         page: location.href.slice(0, 500),
         user_agent: navigator.userAgent.slice(0, 500)
       };
@@ -280,7 +280,7 @@
         feedback.className = 'form-feedback is-error';
         feedback.innerHTML = 'Sorry, that didn\'t go through. Please try again, or email us at <a href="mailto:hello@fewerscreen.com">hello@fewerscreen.com</a>.';
         button.disabled = false;
-        button.textContent = 'Request a pilot walkthrough';
+        button.textContent = 'Request a walkthrough';
       }
     });
   }
