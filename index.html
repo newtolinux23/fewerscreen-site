@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FewerScreen | Fewer screens. More business.</title>
   <meta name="description" content="FewerScreen is the outsourced IT partner for growing companies. We connect the tools your team already uses and build the dashboards, TV boards and phone apps people actually open. Live today for freight brokerages, delivery contractors and multi-club gyms.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://yxpjitdqqodfyqxvwglv.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta property="og:title" content="FewerScreen | Fewer screens. More business.">
   <meta property="og:description" content="We connect the tools you already use and build the screens your team actually opens. We sell results, not software.">
   <meta property="og:url" content="https://fewerscreen.com">
@@ -19,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
   <header class="nav" id="top">
@@ -32,6 +34,7 @@
         <span></span><span></span>
       </button>
       <nav class="nav-links" id="nav-links" aria-label="Main">
+        <a href="#portals">Live portals</a>
         <a href="#products">What we've built</a>
         <a href="#industries">Industries</a>
         <a href="#values">How we work</a>
@@ -81,6 +84,85 @@
         <div class="outcome reveal"><strong>Live numbers</strong><span>on the office TV and the owner's phone, refreshed all day</span></div>
         <div class="outcome reveal"><strong>Less typing</strong><span>reports and emails you already get become updates on their own</span></div>
         <div class="outcome reveal"><strong>Weeks, not months</strong><span>built on your real data and tested before anyone relies on it</span></div>
+      </div>
+    </section>
+
+    <!-- EXECUTIVE GATEWAY PORTALS -->
+    <section class="section section-tint" id="portals">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Executive Gateway</p>
+          <h2>Live operational portals built for daily decisions.</h2>
+          <p class="section-lead">
+            Each workspace connects existing operational data into a fast, zero-clutter console —
+            built for general managers, brokers, and dispatch leaders who run by the numbers.
+          </p>
+        </div>
+
+        <div class="portal-grid" id="portal-grid">
+          <article class="portal-card portal-card--ops reveal">
+            <div class="portal-top">
+              <span class="portal-badge">Case study</span>
+              <span class="portal-domain">ops.fewerscreen.com</span>
+            </div>
+            <h3>Terminal Ops</h3>
+            <p class="portal-subtitle">Multi-terminal logistics &amp; route operations case study</p>
+            <p class="portal-desc">
+              Unified dispatch, route stop lists, driver scorecards, and daily service and compliance
+              reporting across a multi-terminal parcel delivery operation.
+            </p>
+            <dl class="portal-kpis" aria-label="Terminal Ops KPI highlights">
+              <div class="portal-kpi"><dt>Terminals</dt><dd>3</dd></div>
+              <div class="portal-kpi"><dt>Sample route</dt><dd>82 stops</dd></div>
+              <div class="portal-kpi"><dt>Service range</dt><dd>97.9–99.2%</dd></div>
+            </dl>
+            <div class="portal-foot">
+              <a class="btn btn-outline" href="https://ops.fewerscreen.com" target="_blank" rel="noopener noreferrer">Open Terminal Ops <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="portal-card portal-card--desk reveal">
+            <div class="portal-top">
+              <span class="portal-badge">Interactive demo</span>
+              <span class="portal-domain">desk.fewerscreen.com</span>
+            </div>
+            <h3>Metals Sales Desk</h3>
+            <p class="portal-subtitle">Metals Sales Desk &amp; freight broker CRM</p>
+            <p class="portal-desc">
+              Brokerage sales console uniting 6-stage shipper pipelines, live carrier-cost margin
+              editing, carrier scorecards, lane rate checks, and an office TV board.
+            </p>
+            <dl class="portal-kpis" aria-label="Metals Sales Desk KPI highlights">
+              <div class="portal-kpi"><dt>Margin tracking</dt><dd>15% Goal</dd></div>
+              <div class="portal-kpi"><dt>Shipper pipeline</dt><dd>6 Stages</dd></div>
+              <div class="portal-kpi"><dt>Sandbox access</dt><dd>Zero-Login</dd></div>
+            </dl>
+            <div class="portal-foot">
+              <a class="btn btn-outline" href="https://desk.fewerscreen.com/desk/" target="_blank" rel="noopener noreferrer">Open Sales Desk <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="portal-card portal-card--fitness reveal">
+            <div class="portal-top">
+              <span class="portal-badge">GM &amp; PT suite</span>
+              <span class="portal-domain">fitness.fewerscreen.com</span>
+            </div>
+            <h3>Fitness Ops Console</h3>
+            <p class="portal-subtitle">Multi-club GM &amp; PT analytics</p>
+            <p class="portal-desc">
+              Club leadership dashboard covering studio capacity utilization, payroll-to-revenue
+              guardrails, pre/post-natal &amp; mobility intake screening, and trainer retention.
+            </p>
+            <dl class="portal-kpis" aria-label="Fitness Ops Console KPI highlights">
+              <div class="portal-kpi"><dt>Payroll vs. rev</dt><dd>&lt;38% Target</dd></div>
+              <div class="portal-kpi"><dt>Client intake</dt><dd>ROM + Natal</dd></div>
+              <div class="portal-kpi"><dt>Coach health</dt><dd>90d Retain</dd></div>
+            </dl>
+            <div class="portal-foot">
+              <a class="btn btn-outline" href="https://fitness.fewerscreen.com" target="_blank" rel="noopener noreferrer">Open Fitness Ops <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 

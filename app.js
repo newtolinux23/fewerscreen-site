@@ -2,6 +2,7 @@
 (function () {
   'use strict';
 
+  document.documentElement.classList.add('js');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Nav: border on scroll + mobile menu ---------- */
@@ -239,6 +240,15 @@
   const feedback = $('form-feedback');
   if (form && feedback) {
     const button = form.querySelector('button[type="submit"]');
+    const SUBMIT_LABEL = 'Request a walkthrough';
+
+    form.addEventListener('input', () => {
+      if (button.disabled && button.textContent === 'Request sent ✓') {
+        button.disabled = false;
+        button.textContent = SUBMIT_LABEL;
+      }
+    });
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const d = new FormData(form);
@@ -261,6 +271,8 @@
       feedback.className = 'form-feedback';
       feedback.textContent = '';
 
+      const ctrl = new AbortController();
+      const timeoutId = setTimeout(() => ctrl.abort(), 10000);
       try {
         const res = await fetch(LEADS_URL, {
           method: 'POST',
@@ -269,7 +281,8 @@
             'Content-Type': 'application/json',
             Prefer: 'return=minimal'
           },
-          body: JSON.stringify(lead)
+          body: JSON.stringify(lead),
+          signal: ctrl.signal
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         form.reset();
@@ -278,9 +291,18 @@
         button.textContent = 'Request sent ✓';
       } catch (err) {
         feedback.className = 'form-feedback is-error';
-        feedback.innerHTML = 'Sorry, that didn\'t go through. Please try again, or email us at <a href="mailto:hello@fewerscreen.com">hello@fewerscreen.com</a>.';
+        const mailLink = document.createElement('a');
+        mailLink.href = 'mailto:hello@fewerscreen.com';
+        mailLink.textContent = 'hello@fewerscreen.com';
+        feedback.replaceChildren(
+          document.createTextNode('Sorry, that didn\'t go through. Please try again, or email us at '),
+          mailLink,
+          document.createTextNode('.')
+        );
         button.disabled = false;
-        button.textContent = 'Request a walkthrough';
+        button.textContent = SUBMIT_LABEL;
+      } finally {
+        clearTimeout(timeoutId);
       }
     });
   }
