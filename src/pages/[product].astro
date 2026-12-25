@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import OnePanel from '../components/OnePanel.astro';
+import BrokerConnections from '../components/BrokerConnections.astro';
+import { products } from '../data/products.js';
+import { scenes } from '../data/scenes.js';
+export const getStaticPaths = () => products.map((p) => ({ params: { product: p.slug }, props: { p } }));
+const { p } = Astro.props;
+const kitchen = scenes.find((s) => s.id === 'kitchen').one;
+---
+<Layout title={`${p.name} for ${p.who.charAt(0).toLowerCase() + p.who.slice(1)} | FewerScreen`} description={p.lead}>
+  <div style={`--c:${p.color}`}>
+    <section class="page-head"><div class="wrap">
+      <p class="who">{p.name}</p>
+      <h1>{p.title}</h1>
+      <p class="lead">{p.lead}</p>
+      <p class="acts"><a class="btn" href={`/contact?about=${encodeURIComponent(p.about)}`}>Book a walkthrough</a> {p.demo && <a href={p.demo}>Try the demo</a>}{p.live && <a href={p.live}>Visit The Chef By The Cooper</a>}</p>
+    </div></section>
+    <div class="wrap page-shot">
+      <div class="slab" data-tilt="-10">{p.panel ? <OnePanel one={kitchen} /> : <img src={p.img} alt={p.alt} width="1600" height="1075">}</div>
+      <p class="cap">Sample data.</p>
+    </div>
+    {p.slug === 'sales-desk' && <BrokerConnections />}
+    <section class="features"><div class="wrap">
+      <h2>What’s in it</h2>
+      <dl>{p.features.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+    </div></section>
+    {p.img2 && <figure class:list={['wrap', 'second', p.slug]}><img src={p.img2} alt={p.alt2} loading="lazy"><figcaption>{p.cap2}</figcaption></figure>}
+    <section class="note"><div class="wrap"><h2>Good to know</h2><p>{p.note}</p></div></section>
+  </div>
+</Layout>

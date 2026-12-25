@@ -1,0 +1,60 @@
+---
+import '@fontsource-variable/mona-sans/wdth.css';
+import '../styles/site.css';
+import Logo from '../components/Logo.astro';
+import { products } from '../data/products.js';
+const { title, description, closing = true, noindex = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
+const url = new URL(path, Astro.site).href;
+const here = (h) => (path === h ? 'page' : undefined);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://yxpjitdqqodfyqxvwglv.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  {noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={url}>}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={url}>
+  <meta property="og:image" content="https://fewerscreen.com/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1b66c4">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <header class="top"><div class="wrap">
+    <a class="logo" href="/" aria-label="FewerScreen home"><Logo /></a>
+    <button id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="/#products" aria-current={products.some((p) => path === `/${p.slug}`) ? 'true' : undefined}>Apps</a>
+      <a href="/websites" aria-current={here('/websites')}>Websites</a>
+      <a href="/sales-leads" aria-current={here('/sales-leads')}>Sales leads</a>
+      <a href="/pricing" aria-current={here('/pricing')}>Pricing</a>
+      <a href="/about" aria-current={here('/about')}>About</a>
+      <a class="btn small" href="/contact">Book a walkthrough</a>
+    </nav>
+  </div></header>
+  <main id="main"><slot /></main>
+  {closing && <section class="closing"><div class="wrap">
+    <h2>Show me the screens your team has open</h2>
+    <div><p>Give me 15 minutes. I’ll tell you which ones can go away, and which ones can’t.</p>
+    <p class="acts"><a class="btn" href="/contact">Book a walkthrough</a> <a href="mailto:rob@fewerscreen.com">rob@fewerscreen.com</a></p></div>
+  </div></section>}
+  <footer><div class="wrap">
+    <div><a class="logo" href="/" aria-label="FewerScreen home"><Logo dot="#fff" /></a><p>Rob Alicea<br>Operations and Workflow Consultant<br>Arlington, Texas</p></div>
+    <nav aria-label="What I offer">{products.map((p) => <a href={`/${p.slug}`}>{p.name}</a>)}<a href="/websites">Websites</a><a href="/sales-leads">Sales leads</a></nav>
+    <nav aria-label="Company"><a href="/pricing">Pricing</a><a href="/about">About</a><a href="/contact">Contact</a><a href="https://hub.fewerscreen.com">Digital card</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+    <p class="fine">Outlook, Excel, Word, Tai, Truckstop, Square and other product names belong to their owners. FewerScreen is independent and not affiliated with them. © 2026 FewerScreen</p>
+  </div></footer>
+  <script src="../scripts/menu.js"></script>
+  <script src="../scripts/depth.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { products } from '../data/products.js';
+---
+<Layout title="Book a walkthrough | FewerScreen" description="Book a 15-minute walkthrough by phone or at your office in Dallas-Fort Worth." closing={false}>
+  <div class="wrap contact">
+    <div><h1>Book a walkthrough</h1><p class="lead">15 minutes, by phone or at your office in Dallas-Fort Worth. I’ll get back to you within one business day.</p>
+    <p><a href="mailto:rob@fewerscreen.com">rob@fewerscreen.com</a></p></div>
+    <form id="cform" novalidate>
+      <label>Your name<input id="f-name" name="name" autocomplete="name" maxlength="120" required></label>
+      <label>Email<input id="f-email" name="email" type="email" autocomplete="email" maxlength="254" required></label>
+      <label>Company (optional)<input name="company" autocomplete="organization" maxlength="160"></label>
+      <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+      <label class="full">What’s it about?<select id="f-need" name="need">{products.map((p) => <option>{p.about}</option>)}<option>A website</option><option>Website maintenance</option><option>A link page or digital card</option><option>Sales leads</option><option>Something custom</option><option selected>Not sure yet</option></select></label>
+      <label class="full">Which screens does your team keep switching between?<textarea name="notes" rows="4" maxlength="3500"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn full" type="submit">Request a walkthrough</button>
+      <p class="full say" id="f-say" role="status"></p>
+    </form>
+  </div>
+  <script src="../scripts/contact.js"></script>
+</Layout>

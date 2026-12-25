@@ -1,0 +1,8 @@
+---
+const { one } = Astro.props;
+---
+<div class="one-panel">
+  <p class="one-title">{one.title}</p>
+  <p class="one-big"><strong>{one.big}</strong> <span>{one.bigLabel}</span></p>
+  <dl>{one.rows.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+</div>

@@ -1,0 +1,43 @@
+// Made-up examples. "windows" is the clutter, "one" is the single screen it becomes.
+export const scenes = [
+  { id: 'broker', label: 'Freight broker',
+    windows: [
+      ['Outlook (214)', ['RE: RE: rate request', 'Pickup moved to 7 am?', 'FW: tender attached']],
+      ['Shippers_v7_FINAL.xlsx', ['Ironwood Steel, call back', 'Prairie Forge, ???', 'Llano Pipe, quoted']],
+      ['Truckstop', ['Houston to Tulsa, flatbed', 'Dallas to Memphis, van']],
+      ['Team chat', ['Who has the Tulsa rate?', 'Check your email']],
+      ['Tai', ['New shipment', 'Origin, type it again']],
+      ['Calendar', ['Call Ironwood (overdue)', 'Sales meeting, 9:00']],
+    ],
+    one: { title: 'Good morning, Jordan', big: '5', bigLabel: 'calls due today', rows: [['Ironwood Steel', 'Follow up on quote'], ['Houston to Tulsa', 'Won last at $3.25 a mile'], ['Price approval', '1 waiting on you'], ['Booked today', '3 loads']] } },
+  { id: 'routes', label: 'Delivery routes',
+    windows: [
+      ['Group text (38)', ['Can’t make it tomorrow', 'Who has truck 12?', 'Running late']],
+      ['Schedule.xlsx', ['Route 104, Taylor', 'Route 105, ???', 'Route 106, Riley']],
+      ['Daily_report.pdf', ['Page 1 of 14', 'Scroll for your drivers']],
+      ['Voicemail', ['Customer, missing package', '2 new messages']],
+      ['Inspections', ['Truck 7, photo missing', 'Truck 12, not started']],
+      ['Inbox (91)', ['Complaint opened', 'Answer needed today']],
+    ],
+    one: { title: 'Friday’s lineup', big: '12/12', bigLabel: 'routes covered', rows: [['Service this week', '99.8%'], ['Open complaints', '2, none overdue'], ['Truck checks left', '3 today'], ['Driver requests', '1 new']] } },
+  { id: 'gym', label: 'Gym owner',
+    windows: [
+      ['Member system', ['Export report', 'Loading']],
+      ['Inbox (127)', ['Club 3 numbers', 'Cancel my membership', 'Club 1 numbers (corrected)']],
+      ['Payments', ['Declined, 58', 'Download CSV']],
+      ['Trainer_hours.xlsx', ['Week 51', 'Total: #REF!']],
+      ['Group text (22)', ['Who is opening?', 'Send me yesterday’s sales']],
+      ['Surveys', ['14 new answers', 'Open one by one']],
+    ],
+    one: { title: 'Yesterday, all clubs', big: '41', bigLabel: 'new members', rows: [['Cancellations', '34, about normal'], ['Training packages', '7 sold'], ['Failed payments', '58 to call'], ['Month-end pace', '117% of last month']] } },
+  { id: 'kitchen', label: 'Meal prep kitchen',
+    windows: [
+      ['Messages (46)', ['Can I get 5 plates?', 'No rice please', 'Did you get my order?']],
+      ['Notebook photo', ['Pernil x 11? 12?', 'Ana, paid', 'Luis, ???']],
+      ['Payment app', ['$70.00 from A.', '$130.00 from ?']],
+      ['Maps', ['Stop 1', 'Stop 2', 'Add a stop']],
+      ['Social inbox (19)', ['What’s the menu?', 'Price for 10?']],
+      ['Groceries.xlsx', ['Chicken, 40 lb', 'Rice, enough?']],
+    ],
+    one: { title: 'Cook list for Monday', big: '64', bigLabel: 'plates to cook', rows: [['Roast pork', '22 plates'], ['Chicken fricassee', '18 plates'], ['Delivery stops', '11'], ['Still unpaid', '2 orders']] } },
+];

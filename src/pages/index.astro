@@ -1,0 +1,74 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Stage from '../components/Stage.astro';
+import Found from '../components/Found.astro';
+import LeadCard from '../components/LeadCard.astro';
+import { products } from '../data/products.js';
+---
+<Layout title="FewerScreen | One screen for the work your team does all day" description="Apps, websites and sales leads for small businesses. Put what your team needs today on one screen instead of six tabs and a full inbox.">
+  <section class="hero"><div class="wrap">
+    <h1>Fewer screens. More business.</h1>
+    <div class="hero-side">
+      <p>Your team shouldn’t need six tabs and a full inbox to answer one question. FewerScreen puts what they need today in one place.</p>
+      <p class="acts"><a class="btn" href="/contact">Book a walkthrough</a> <a href="#products">See what I build</a></p>
+    </div>
+    <Stage />
+    <p class="made-up">Examples with made-up names and numbers.</p>
+  </div></section>
+
+  <div id="products">
+    {products.map((p, n) => (
+      <section class="product" style={`--c:${p.color}`}><div class="wrap">
+        <div class="product-text">
+          <p class="who">For {p.who.charAt(0).toLowerCase() + p.who.slice(1)}</p>
+          <h2>{p.name}</h2>
+          <p class="lead">{p.lead}</p>
+          {p.works && <p class="works">{p.works}</p>}
+          <p class="instead-h">Instead of</p>
+          <ul class="instead">{p.instead.map((x) => <li>{x}</li>)}</ul>
+          <p class="acts"><a class="btn dark" href={`/${p.slug}`}>See {p.short || p.name}</a> {p.demo && <a href={p.demo}>Try the demo</a>}{p.live && <a href={p.live}>Visit The Chef By The Cooper</a>}</p>
+        </div>
+        <div class="product-shot">
+          <div class="slab" data-tilt={n % 2 ? 20 : -20}>{p.live ? <img src={p.img2} alt={p.alt2} width="1600" height="1075" loading="lazy"> : <img src={p.img} alt={p.alt} width="1600" height="1075" loading="lazy">}
+          {p.slug === 'fitness' && <img class="phone" src={p.img2} alt={p.alt2} loading="lazy">}</div>
+        </div>
+      </div></section>
+    ))}
+  </div>
+
+  <section class="service web"><div class="wrap">
+    <div><h2>A website that answers for you</h2>
+    <p class="lead">Customers check you online before they call. I build your site, keep it up to date, and connect it to your orders.</p>
+    <ul><li>New websites and online ordering</li><li>Monthly maintenance</li><li>Link pages for social profiles</li><li>Digital business cards with a QR code</li></ul>
+    <p class="acts"><a class="btn dark" href="/websites">See websites</a></p></div>
+    <Found />
+  </div></section>
+
+  <section class="service leads"><div class="wrap">
+    <div class="lead-side"><LeadCard /></div>
+    <div><h2>Sales leads, with the pitch already written</h2>
+    <p class="lead">Tell me who you want as a customer. I find companies that fit and write what to say to them. For brokers, and for any business that sells to other businesses.</p>
+    <p class="acts"><a class="btn" href="/sales-leads">See how leads work</a></p></div>
+  </div></section>
+
+  <section class="features more"><div class="wrap"><h2>More I can take off your plate</h2><dl>
+    <div><dt>Orders that arrive by email</dt><dd>The details go into the program you use, and someone checks them before they save.</dd></div>
+    <div><dt>Reports that build themselves</dt><dd>The spreadsheet someone remakes every Monday, ready before they sit down.</dd></div>
+    <div><dt>One page for the owner</dt><dd>Yesterday’s numbers and today’s calls on your phone or the office TV.</dd></div>
+  </dl></div></section>
+
+  <section class="custom"><div class="wrap">
+    <h2>Your business isn’t on the list?</h2>
+    <div><p>These products started the same way: someone was copying the same information from one program to another. If that sounds like your office, I can build the screen you’re missing.</p>
+    <p><a href="/contact?about=Something+custom">Tell me what you need</a></p></div>
+  </div></section>
+
+  <section class="start"><div class="wrap">
+    <h2>How it starts</h2>
+    <ol>
+      <li><h3>Show me one task</h3><p>15 minutes, by phone or at your office in Dallas-Fort Worth. You open what your team opens and I watch.</p></li>
+      <li><h3>Try it for 30 days</h3><p>I set it up for one team and test it with your own work before anybody relies on it.</p></li>
+      <li><h3>Decide</h3><p>We time the work before and after. If it didn’t do what we agreed on, you can stop.</p></li>
+    </ol>
+  </div></section>
+</Layout>

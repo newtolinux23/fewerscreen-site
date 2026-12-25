@@ -1,0 +1,23 @@
+---
+import OnePanel from './OnePanel.astro';
+import { scenes } from '../data/scenes.js';
+---
+<div class="stage" id="stage" data-state="one">
+  <div class="stage-bar">
+    <div class="picks" role="group" aria-label="Choose a business">
+      {scenes.map((s, i) => <button type="button" data-pick={s.id} aria-pressed={i === 0 ? 'true' : 'false'}>{s.label}</button>)}
+    </div>
+    <button type="button" class="flip" id="flip">Show all the screens</button>
+  </div>
+  {scenes.map((s, i) => (
+    <div class="scene" data-scene={s.id} hidden={i !== 0}>
+      <div class="stage-tilt" data-tilt="0"><div class="mess" aria-hidden="true">
+        {s.windows.map(([t, lines], n) => (
+          <div class={`win w${n}`}><p>{t}<i></i></p><ul>{lines.map((l) => <li>{l}</li>)}</ul></div>
+        ))}
+      </div>
+      <OnePanel one={s.one} /></div>
+    </div>
+  ))}
+</div>
+<script src="../scripts/stage.js"></script>

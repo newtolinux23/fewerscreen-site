@@ -1,1 +1,0 @@
-var e=document.getElementById(`menu`),t=document.getElementById(`nav`),n=n=>{t.classList.toggle(`open`,n),e.setAttribute(`aria-expanded`,String(n)),e.textContent=n?`Close`:`Menu`};e.addEventListener(`click`,()=>n(!t.classList.contains(`open`))),addEventListener(`keydown`,e=>{e.key===`Escape`&&n(!1)});

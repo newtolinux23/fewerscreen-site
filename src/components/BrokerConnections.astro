@@ -1,0 +1,37 @@
+---
+const fields = [['Origin', 'Atlanta, GA'], ['Destination', 'Charlotte, NC'], ['Equipment', '53-foot reefer at 36°F'], ['Pieces', '22 pallets'], ['Pickup', 'Friday, 7 to 10 am']];
+const tools = [
+  ['Outlook', 'Set up with you', 'A “Send to Tai” button beside the email. It reads the message and the attached PDF.'],
+  ['Tai TMS', 'Set up with you', 'The approved load is created through Tai’s official connection, with the PDF attached. We use Tai’s test site first.'],
+  ['Truckstop', 'Through Tai', 'Your team keeps posting from Tai’s own Truckstop connection. Market rates can show beside your quotes if your Truckstop plan allows it.'],
+  ['Calendar, Teams and OneDrive', 'Can be added', 'Follow-ups on your Outlook calendar, alerts in Teams and load files in OneDrive. Tell me which ones you need.'],
+  ['Sales leads', 'Can be added', 'New shippers to call, with a pitch written for them, loaded into Sales Desk.'],
+  ['Excel and Word', 'Works today', 'Download companies, activity and reports for Excel. Share Word, Excel and PDF files in the team chat.'],
+];
+---
+<section class="connect" id="connections"><div class="wrap">
+  <h2>Connects Outlook, Tai and Truckstop, so nobody types a load twice</h2>
+  <p class="lead">A tender lands in Outlook. One click turns it into a load for Tai. Your broker checks it and approves, then posts it to Truckstop from Tai as usual.</p>
+  <div class="flow" id="flow">
+    <div class="pane">
+      <h3>Outlook</h3>
+      <p class="subj">Urgent load, Atlanta to Charlotte</p>
+      <p>Need a <mark>53-foot reefer at 36°F</mark> from <mark>Atlanta, GA</mark> to <mark>Charlotte, NC</mark>, pickup <mark>Friday, 7 to 10 am</mark>. <mark>22 pallets</mark>. Weight is still being scaled.</p>
+      <p class="pdf">tender.pdf</p>
+      <button class="btn" type="button" id="send">Send to Tai</button>
+    </div>
+    <div class="pane">
+      <h3>Tai</h3>
+      <dl>{fields.map(([a, b]) => <div><dt>{a}</dt><dd data-v={b}>Waiting</dd></div>)}
+        <div><dt><label for="lbs">Weight (lb)</label></dt><dd><input id="lbs" inputmode="numeric" maxlength="7" autocomplete="off" disabled></dd></div></dl>
+      <button class="btn" type="button" id="approve" disabled>Approve load</button>
+    </div>
+    <div class="pane" id="ts">
+      <h3>Truckstop</h3>
+      <p id="ts-text">The load is ready to post here once it’s approved in Tai.</p>
+    </div>
+  </div>
+  <p class="flow-say" id="flow-say" role="status">Try it: press “Send to Tai”. This is a demo with a made-up email, and nothing is sent.</p>
+  <dl class="tools">{tools.map(([a, s, b]) => <div><dt>{a} <span>{s}</span></dt><dd>{b}</dd></div>)}</dl>
+</div></section>
+<script src="../scripts/flow.js"></script>

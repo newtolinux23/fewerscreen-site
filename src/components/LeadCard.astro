@@ -1,0 +1,14 @@
+---
+const facts = [['Ask for', 'Dana, operations manager'], ['Phone', 'Main office line'], ['Uses now', 'Paper route sheets'], ['Why them', 'Hiring 3 drivers this month'], ['Found on', 'Company website']];
+---
+<div class="lead-card" id="lead-card">
+  <div class="lead-in">
+    <div class="face front"><p class="co">Lone Oak Delivery</p><p>Fort Worth, Texas</p>
+      <dl>{facts.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div>
+    <div class="face back" aria-hidden="true"><p class="co">The pitch for Dana</p>
+      <p>Hi Dana,</p><p>I saw Lone Oak is hiring three drivers. More drivers usually means more route sheets to keep straight.</p><p>I have a way to see every route and who is covering it on one screen. Could I show you in 15 minutes next week?</p></div>
+  </div>
+</div>
+<button class="btn dark" type="button" id="lead-flip">Turn it over to see the pitch</button>
+<p class="made">A made-up company, to show what you get.</p>
+<script src="../scripts/lead.js"></script>

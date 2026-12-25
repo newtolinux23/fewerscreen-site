@@ -1,3 +1,12 @@
 # fewerscreen.com
 
-The live FewerScreen website. These are the finished pages, built with Astro on the AstroWind starter (MIT license, see LICENSE-astrowind.md).
+Astro source for the FewerScreen website.
+
+- `src/data/products.js`: the products and their pages
+- `src/data/scenes.js`: the "many screens into one" opening
+- `src/pages/`: home, pricing, about, contact, privacy, terms
+- `public/img/`: product screenshots (sample data only)
+
+`npm run dev` to edit, `npm run build` to write the finished site to `dist/`.
+Every push to `main` builds and publishes the site (`.github/workflows/deploy.yml`).
+The contact form only sends from fewerscreen.com, never from a preview.
