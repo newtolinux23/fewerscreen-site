@@ -1,0 +1,39 @@
+/* Terminal Ops page. Builds on home.css. */
+.o-hero{background:var(--night);color:#e9f2f8;padding:clamp(56px,9vh,104px) 0 clamp(72px,9vw,120px)}
+.o-name{color:#37d3e6;font-weight:700;font-stretch:112%;font-size:clamp(1.35rem,2vw,1.7rem)!important;letter-spacing:-.015em}
+.o-hero h1{color:#fff;font-weight:800;font-stretch:120%;letter-spacing:-.035em;line-height:1.01;font-size:clamp(2.5rem,6.1vw,5.6rem);margin:14px 0 22px}
+.o-hero .h-copy{width:min(1080px,100% - 44px)}
+.ops .screen{box-shadow:0 0 0 1.5px #3a495f,0 50px 90px rgb(4 10 24/.4)}
+.still img{display:block;width:100%;height:auto;border-radius:clamp(9px,1.4vw,18px)}
+
+.o-swap{background:#fff;padding:clamp(80px,11vw,150px) 0}
+.o-swap h2{color:var(--blue)}
+.o-swap ul{list-style:none;padding:0;margin-top:22px;display:grid;gap:clamp(12px,1.6vw,20px)}
+.o-swap li{font-size:clamp(1.75rem,4.6vw,4rem);line-height:1.1;font-weight:760;font-stretch:116%;letter-spacing:-.032em;color:var(--navy);text-wrap:balance}
+.o-swap span{background:linear-gradient(var(--orange),var(--orange)) 0 58%/100% .085em no-repeat}
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+  .o-swap span{animation:strike linear both;animation-timeline:view();animation-range:cover 22% cover 46%}
+}}
+@keyframes strike{from{background-size:0 .085em}}
+
+.o-sched{background:var(--blue);color:#fff;padding:clamp(88px,12vw,160px) 0}
+.o-sched h2{color:#cfe4ff}.o-sched .h-line,.o-serv .h-line{color:#fff}
+.o-serv{background:#1d0b3f;color:#ece4ff;padding:clamp(88px,12vw,160px) 0}
+.o-serv h2{color:#c4a6ff}
+
+.o-more{background:var(--ice);padding:clamp(88px,12vw,160px) 0}
+.o-more h2{color:var(--blue)}.o-more .h-line{color:var(--navy)}
+.phones{width:min(1120px,100% - 44px);margin:clamp(40px,5vw,68px) auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.phones img{display:block;width:100%;height:auto;aspect-ratio:780/1240;object-fit:cover;object-position:top;border-radius:clamp(26px,3.4vw,44px);border:clamp(7px,.8vw,10px) solid #0b111c;box-shadow:0 0 0 1.5px #3a495f,0 34px 60px rgb(14 30 60/.24)}
+.phones h3{font-size:1.4rem;margin:26px 0 4px;letter-spacing:-.015em}
+.o-also{width:min(1120px,100% - 44px);margin:clamp(48px,6vw,84px) auto 0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
+.o-also dt{font-size:1.4rem;letter-spacing:-.015em;margin-bottom:4px}
+.h-end .tiny{margin-top:44px;font-size:.94rem!important;opacity:1}
+
+@media(max-width:700px){
+  .o-film{width:min(330px,82vw);border-radius:44px;padding:9px}
+  .o-film .film,.still img{border-radius:35px}
+  .phones{grid-template-columns:minmax(0,1fr);width:min(330px,82vw);gap:52px}
+  .o-also{grid-template-columns:minmax(0,1fr)}
+  .o-hero .pill{width:100%;max-width:340px;justify-content:center}
+}

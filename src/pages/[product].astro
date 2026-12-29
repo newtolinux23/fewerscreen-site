@@ -4,7 +4,7 @@ import OnePanel from '../components/OnePanel.astro';
 import BrokerConnections from '../components/BrokerConnections.astro';
 import { products } from '../data/products.js';
 import { scenes } from '../data/scenes.js';
-export const getStaticPaths = () => products.map((p) => ({ params: { product: p.slug }, props: { p } }));
+export const getStaticPaths = () => products.filter((p) => p.slug !== 'terminal-ops').map((p) => ({ params: { product: p.slug }, props: { p } }));
 const { p } = Astro.props;
 const kitchen = scenes.find((s) => s.id === 'kitchen').one;
 ---

@@ -1,0 +1,71 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Film from '../components/Film.astro';
+import '../styles/home.css';
+import '../styles/ops.css';
+import { products } from '../data/products.js';
+const p = products.find((x) => x.slug === 'terminal-ops');
+const f = Object.fromEntries(p.features);
+const text = 'sms:+19453245252', book = `/contact?about=${encodeURIComponent(p.about)}`;
+---
+<Layout page="home ops" closing={false} title={`${p.name} for ${p.who} | FewerScreen`} description={p.lead}>
+  <section class="o-hero">
+    <div class="h-copy">
+      <p class="o-name">Terminal Ops</p>
+      <h1>{p.title}</h1>
+      <p>For {p.who}. {p.lead}</p>
+      <p class="h-acts"><a class="pill" href={p.demo}>Try the demo</a> <a class="pill line" href={text}>Text Rob 945-324-5252</a></p>
+    </div>
+    <div class="screen grow o-film"><Film first name="opsD" phone="opsM" w={1600} h={1000} pw={780} ph={1600} alt="The Terminal Ops morning screen: trucks leaving a 3D terminal, 12 of 12 routes covered, and tiles for service, complaints and requests" /></div>
+    <p class="tiny">The real app, with made-up drivers and numbers.</p>
+  </section>
+
+  <section class="o-swap"><div class="h-copy">
+    <h2>One app instead of</h2>
+    <ul>{p.instead.map((x) => <li><span>{x}</span></li>)}</ul>
+  </div></section>
+
+  <section class="o-sched">
+    <div class="h-copy">
+      <h2>Schedule</h2>
+      <p class="h-line">Cover an open route in two taps.</p>
+      <p>{f.Schedule}</p>
+    </div>
+    <div class="screen grow o-film"><Film name="sched" phone="schedM" w={1440} h={900} pw={780} ph={1600} alt="Tapping an open route in Terminal Ops and assigning a driver, which brings the day to 12 of 12 covered" /></div>
+  </section>
+
+  <section class="o-serv">
+    <div class="h-copy">
+      <h2>Service</h2>
+      <p class="h-line">Yesterday’s results, without digging through the PDF.</p>
+      <p>{f.Service}</p>
+    </div>
+    <div class="screen grow o-film still"><picture><source media="(max-width: 700px)" srcset="/img/home/om-board.webp" width="780" height="1600"><img src="/img/home/od-board.webp" alt="Terminal Ops service dashboard with a 99.5 percent score, packages, misloads and drivers to follow up with, using made-up numbers" width="2000" height="1250" loading="lazy"></picture></div>
+  </section>
+
+  <section class="o-more">
+    <div class="h-copy"><h2>The rest of the day</h2><p class="h-line">It’s on your phone, too.</p></div>
+    <div class="phones">
+      <article><img src="/img/home/om-drivers.webp" alt="Terminal Ops driver list with each driver’s route and work days" width="780" height="1600" loading="lazy"><h3>Drivers</h3><p>Everyone’s route and work days in one list. Drivers get their own simple view on their phone.</p></article>
+      <article><img src="/img/home/om-inbox.webp" alt="Terminal Ops inbox with a time-off request from a driver" width="780" height="1600" loading="lazy"><h3>Requests</h3><p>{f.Requests}</p></article>
+      <article><img src="/img/home/om-fleet.webp" alt="Terminal Ops fleet screen with trucks still to be inspected" width="780" height="1600" loading="lazy"><h3>Fleet and safety</h3><p>{f['Fleet and safety']}</p></article>
+    </div>
+    <dl class="o-also"><div><dt>Complaints</dt><dd>{f.Complaints}</dd></div><div><dt>Handbook</dt><dd>{f.Handbook}</dd></div></dl>
+  </section>
+
+  <section class="h-start"><div class="h-copy"><h2>How it starts</h2></div>
+    <ol>
+      <li><h3>Show me your morning</h3><p>15 minutes, by phone or at your terminal in Dallas-Fort Worth. You open what you open and I watch.</p></li>
+      <li><h3>Try it for 30 days</h3><p>I set it up for one terminal and test it with your own routes before anybody relies on it.</p></li>
+      <li><h3>Decide</h3><p>We time the work before and after. If it didn’t do what we agreed on, you can stop.</p></li>
+    </ol>
+  </section>
+
+  <section class="h-end"><div class="h-copy">
+    <h2>See it with your own routes</h2>
+    <p>Try the demo first, or show me your terminal and I’ll tell you what it can take over.</p>
+    <p class="h-acts"><a class="pill" href={book}>Book a walkthrough</a> <a class="pill line" href={text}>Text Rob 945-324-5252</a></p>
+    <p class="tiny">{p.note}</p>
+  </div></section>
+  <script src="../scripts/films.js"></script>
+</Layout>
