@@ -20,7 +20,7 @@ import { products } from '../data/products.js';
     {products.map((p, n) => (
       <section class="product" style={`--c:${p.color}`}><div class="wrap">
         <div class="product-text">
-          <p class="who">For {p.who.charAt(0).toLowerCase() + p.who.slice(1)}</p>
+          <p class="who">For {p.who}</p>
           <h2>{p.name}</h2>
           <p class="lead">{p.lead}</p>
           {p.works && <p class="works">{p.works}</p>}

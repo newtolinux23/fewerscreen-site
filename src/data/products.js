@@ -1,6 +1,6 @@
 export const products = [
   {
-    slug: 'sales-desk', name: 'Sales Desk', who: 'Freight brokers', color: '#ff6a2b',
+    slug: 'sales-desk', name: 'Sales Desk', who: 'freight brokers', color: '#ff6a2b',
     title: 'Every shipper, quote and load on one desk',
     works: 'Connects with Outlook, Tai TMS and Truckstop. Exports to Excel.',
     lead: 'Reps see who to call next and quote from the same page. The owner sees how the day is going without asking around.',
@@ -19,12 +19,12 @@ export const products = [
     note: 'You keep Tai, Truckstop and Outlook. We set up the Tai and Outlook connection during your first 30 days. It needs your Tai API key and approval from your Microsoft 365 admin.',
   },
   {
-    slug: 'terminal-ops', name: 'Terminal Ops', who: 'Delivery contractors and route operators', color: '#12a5b8',
+    slug: 'terminal-ops', name: 'Terminal Ops', who: 'FedEx Ground contractors and other route operators', color: '#12a5b8',
     title: 'Know every route is covered before the trucks leave',
     lead: 'The lineup, service scores, complaints and truck checks in one app. Drivers get their own simple view on their phone.',
     instead: ['The schedule in a group text', 'Yesterday’s report in a PDF', 'Paper truck inspections'],
     img: '/img/terminal-schedule.webp', alt: 'Terminal Ops weekly schedule showing 12 of 12 routes covered, using made-up drivers',
-    demo: 'https://ops.fewerscreen.com/?demo', about: 'Terminal Ops',
+    demo: 'https://ops.fewerscreen.com/?demo&from=Rob&tel=%2B19453245252', about: 'Terminal Ops',
     features: [
       ['Schedule', 'Tap a route to change the driver, then share the lineup as text or a picture.'],
       ['Service', 'Daily results for each driver, with a thank-you or coaching text ready to edit.'],
@@ -33,15 +33,15 @@ export const products = [
       ['Requests', 'Drivers send requests from their phone and you answer them in one inbox.'],
       ['Handbook', 'A short road card and the full driver handbook, always at hand.'],
     ],
-    note: 'Terminal Ops is an independent product. It is not made or endorsed by any delivery network.',
+    note: 'Terminal Ops is an independent product. It is not made or endorsed by FedEx.',
   },
   {
-    slug: 'fitness', name: 'Fitness Ops and RECOMP', short: 'Fitness', who: 'Gym owners and their members', color: '#6b3fd4',
+    slug: 'fitness', name: 'Fitness Ops and RECOMP', short: 'Fitness', who: 'gym owners and their members', color: '#6b3fd4',
     title: 'One app for the club, one for the person lifting',
     lead: 'Fitness Ops opens on yesterday’s sign-ups, cancellations and training sales for every club. RECOMP is the training log for members. They are being built to work together.',
     instead: ['A report from each club', 'The failed payments list', 'Trainer notes on paper'],
     img: '/img/fitness-dashboard.webp', alt: 'Fitness Ops dashboard with memberships, training sales and month-end pace, using sample data',
-    img2: '/img/recomp.webp', alt2: 'RECOMP training log with weekly workouts and records, using sample data', cap2: 'RECOMP, the member app. In development.',
+    img2: '/img/recomp.webp', id2: 'recomp', alt2: 'RECOMP training log with weekly workouts and records, using sample data', cap2: 'RECOMP, the member app. In development.',
     demo: 'https://fitness.fewerscreen.com', about: 'Fitness Ops and RECOMP',
     features: [
       ['Morning check', 'Failed payments, members who stopped coming and new members falling behind.'],
@@ -54,7 +54,7 @@ export const products = [
     note: 'The Fitness Ops demo is open to everyone. RECOMP is still in development, so ask to see it on a call.',
   },
   {
-    slug: 'kitchen', name: 'Eats', who: 'Meal prep, catering and small kitchens', color: '#0b7a4b',
+    slug: 'kitchen', name: 'Eats', who: 'meal prep, catering and small kitchens', color: '#0b7a4b',
     title: 'Orders come in online and land in the kitchen',
     lead: 'Customers build a box on your website in English or Spanish. Your kitchen app counts the plates to cook and lists the stops.',
     instead: ['Orders in text messages', 'Adding up plates by hand', 'Guessing who still owes you'],
