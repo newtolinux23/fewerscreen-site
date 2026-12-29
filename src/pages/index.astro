@@ -1,74 +1,120 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Stage from '../components/Stage.astro';
-import Found from '../components/Found.astro';
-import LeadCard from '../components/LeadCard.astro';
+import Film from '../components/Film.astro';
+import '../styles/home.css';
 import { products } from '../data/products.js';
+const by = Object.fromEntries(products.map((p) => [p.slug, p]));
+const desk = by['sales-desk'], ops = by['terminal-ops'], fit = by.fitness, eats = by.kitchen;
+const steps = [
+  ['One route has no driver', 'It turns red the moment it’s open, so you see it before the trucks load.', 'open', 'Terminal Ops schedule with 11 of 12 routes covered and route 104 marked open'],
+  ['Tap it and see who can cover', 'Who usually runs it, who is off and who is already out, in one list.', 'sheet2', 'Terminal Ops list of drivers who can take the open route'],
+  ['12 of 12 covered', 'Share the lineup as a text or a picture and get on with the morning.', 'done', 'Terminal Ops schedule with 12 of 12 routes covered'],
+];
+const text = 'sms:+19453245252';
 ---
-<Layout title="FewerScreen | One screen for the work your team does all day" description="Apps, websites and sales leads for small businesses. Put what your team needs today on one screen instead of six tabs and a full inbox.">
-  <section class="hero"><div class="wrap">
-    <h1>Fewer screens. More business.</h1>
-    <div class="hero-side">
+<Layout page="home" closing={false} title="FewerScreen | One screen for the work your team does all day" description="Apps, websites and sales leads for small businesses. Put what your team needs today on one screen instead of six tabs and a full inbox.">
+  <section class="h-hero">
+    <div class="h-copy">
+      <h1><span>Fewer screens.</span> <span>More business.</span></h1>
       <p>Your team shouldn’t need six tabs and a full inbox to answer one question. FewerScreen puts what they need today in one place.</p>
-      <p class="acts"><a class="btn" href="/contact">Book a walkthrough</a> <a href="#products">See what I build</a></p>
+      <p class="h-acts"><a class="pill" href="/contact">Book a walkthrough</a> <a class="pill line" href={text}>Text Rob 945-324-5252</a></p>
     </div>
-    <Stage />
-    <p class="made-up">Examples with made-up names and numbers.</p>
-  </div></section>
+    <Film first name="heroD" phone="heroM" w={1920} h={1000} pw={780} ph={1180} alt="Six windows, including a group text, a spreadsheet and an inbox, turn into one Terminal Ops screen with every route covered" />
+  </section>
 
   <div id="products">
-    {products.map((p, n) => (
-      <section class="product" style={`--c:${p.color}`}><div class="wrap">
-        <div class="product-text">
-          <p class="who">For {p.who}</p>
-          <h2>{p.name}</h2>
-          <p class="lead">{p.lead}</p>
-          {p.works && <p class="works">{p.works}</p>}
-          <p class="instead-h">Instead of</p>
-          <ul class="instead">{p.instead.map((x) => <li>{x}</li>)}</ul>
-          <p class="acts"><a class="btn dark" href={`/${p.slug}`}>See {p.short || p.name}</a> {p.demo && <a href={p.demo}>Try the demo</a>}{p.live && <a href={p.live}>Visit The Chef By The Cooper</a>}</p>
-        </div>
-        <div class="product-shot">
-          <div class="slab" data-tilt={n % 2 ? 20 : -20}>{p.live ? <img src={p.img2} alt={p.alt2} width="1600" height="1075" loading="lazy"> : <img src={p.img} alt={p.alt} width="1600" height="1075" loading="lazy">}
-          {p.slug === 'fitness' && <img class="phone" src={p.img2} alt={p.alt2} loading="lazy">}</div>
-        </div>
-      </div></section>
-    ))}
+  <section class="h-ops" id="terminal-ops">
+    <div class="h-copy">
+      <h2>Terminal Ops</h2>
+      <p class="h-line">{ops.title}.</p>
+      <p>For {ops.who}.</p>
+    </div>
+    <div class="story" data-step="0"><div class="story-in">
+      <div class="screen">
+        {steps.map(([, , img, alt], i) => <picture class={`s${i}`}><source media="(max-width: 700px)" srcset={`/img/home/om-${img}.webp`} width="780" height="1600"><img src={`/img/home/od-${img}.webp`} alt={alt} width="2000" height="1250" loading="lazy"></picture>)}
+      </div>
+      <ol class="says">{steps.map(([t, d], i) => <li class={`s${i}`}><h3>{t}</h3><p>{d}</p></li>)}</ol>
+    </div></div>
+    <div class="h-copy end">
+      <p>{ops.lead}</p>
+      <p class="h-acts"><a class="pill" href={ops.demo}>Try the demo</a> <a class="pill line" href="/terminal-ops">See Terminal Ops</a></p>
+      <p class="tiny">Made-up drivers and numbers. {ops.note}</p>
+    </div>
+  </section>
+
+  <section class="h-desk" id="sales-desk">
+    <div class="h-copy">
+      <h2>Sales Desk</h2>
+      <p class="h-line">Paste the shipper’s email. The load fills in.</p>
+      <p>For {desk.who}. {desk.lead}</p>
+      <p class="h-acts"><a class="pill" href={desk.demo}>Try the demo</a> <a class="pill line" href="/sales-desk">See Sales Desk</a></p>
+    </div>
+    <div class="screen grow"><Film name="desk" phone="deskM" w={1440} h={900} pw={780} ph={900} alt="Sales Desk reads a pasted email and fills in the lane, freight, weight and pickup date, using sample data" /></div>
+    <p class="tiny">Sample data. {desk.works}</p>
+  </section>
+
+  <section class="h-fit" id="fitness">
+    <div class="h-copy">
+      <h2>Fitness Ops and RECOMP</h2>
+      <p class="h-line">{fit.title}.</p>
+      <p>{fit.lead}</p>
+      <p class="h-acts"><a class="pill" href={fit.demo}>Try the demo</a> <a class="pill line" href="/fitness">See Fitness</a></p>
+    </div>
+    <div class="pair"><div class="screen grow"><Film name="fit" w={1440} h={900} alt="Fitness Ops showing yesterday’s sign-ups, a club leaderboard and today’s check-ins, using sample data" /></div>
+    <img class="hand" src={fit.img2} alt={fit.alt2} loading="lazy"></div>
+    <p class="tiny">Sample data. RECOMP is in development.</p>
+  </section>
+
+  <section class="h-eats" id="eats"><div class="h-two">
+    <div class="h-copy">
+      <h2>Eats</h2>
+      <p class="h-line">{eats.title}.</p>
+      <p>{eats.lead}</p>
+      <p class="h-acts"><a class="pill" href={eats.live}>Visit The Chef By The Cooper</a> <a class="pill line" href="/kitchen">See Eats</a></p>
+    </div>
+    <div class="hand-film"><Film name="cook" w={720} h={1476} alt="Scrolling the weekly menu on The Chef By The Cooper website on a phone" /></div>
+  </div></section>
   </div>
 
-  <section class="service web"><div class="wrap">
-    <div><h2>A website that answers for you</h2>
-    <p class="lead">Customers check you online before they call. I build your site, keep it up to date, and connect it to your orders.</p>
-    <ul><li>New websites and online ordering</li><li>Monthly maintenance</li><li>Link pages for social profiles</li><li>Digital business cards with a QR code</li></ul>
-    <p class="acts"><a class="btn dark" href="/websites">See websites</a></p></div>
-    <Found />
-  </div></section>
+  <section class="h-web" id="websites">
+    <div class="h-copy">
+      <h2>Websites with video</h2>
+      <p class="h-line">Let customers see your work before they call.</p>
+      <p>A few seconds from your phone is enough to start. I build the page, keep it quick to open, and put the button that brings in customers right on top.</p>
+    </div>
+    <div class="kinds">
+      <article><div class="mock tall"><Film name="food" w={1080} h={1080} alt="Close-ups of Puerto Rican plates" />
+        <div class="over mid"><strong>Your kitchen</strong><span>Meal prep in Arlington</span><i>See this week’s menu</i><i>Order by text</i><i>Instagram</i></div></div>
+        <h3>Link page</h3><p>One address for your bio, your card and your QR code, with a short intro video.</p></article>
+      <article class="wide"><div class="mock"><Film name="food" w={1080} h={1080} alt="Close-ups of Puerto Rican plates behind a website headline" />
+        <div class="over"><strong>Dinner is handled.</strong><span>Cooked this weekend, at your door Monday.</span><i>Order now</i></div></div>
+        <h3>One-page website</h3><p>Video on top, then your services, reviews and booking. In English, Spanish or both.</p></article>
+      <article><div class="mock tall"><Film name="food" w={1080} h={1080} alt="A vertical clip of Puerto Rican plates for social media" />
+        <div class="over clip"><strong>New menu this week</strong><span>Order by Friday</span></div></div>
+        <h3>Website and social clips</h3><p>The same video, cut tall for Reels and TikTok, so one shoot does two jobs.</p></article>
+    </div>
+    <p class="h-acts mid"><a class="pill" href="/contact?about=A+website">Get a website</a> <a class="pill line" href="/websites">See websites</a></p>
+    <p class="tiny">Design samples, made with menu photos from The Chef By The Cooper.</p>
+  </section>
 
-  <section class="service leads"><div class="wrap">
-    <div class="lead-side"><LeadCard /></div>
-    <div><h2>Sales leads, with the pitch already written</h2>
-    <p class="lead">Tell me who you want as a customer. I find companies that fit and write what to say to them. For brokers, and for any business that sells to other businesses.</p>
-    <p class="acts"><a class="btn" href="/sales-leads">See how leads work</a></p></div>
-  </div></section>
+  <section class="h-more">
+    <article class="t1"><h2>Sales leads, with the pitch already written</h2><p>Tell me who you want as a customer. I find companies that fit and write what to say to them.</p><a class="pill" href="/sales-leads">See how leads work</a></article>
+    <article class="t2"><h2>Your business isn’t on the list?</h2><p>If your office copies the same information from one program to another, I can build the screen you’re missing.</p><a class="pill" href="/contact?about=Something+custom">Tell me what you need</a></article>
+  </section>
 
-  <section class="features more"><div class="wrap"><h2>More I can take off your plate</h2><dl>
-    <div><dt>Orders that arrive by email</dt><dd>The details go into the program you use, and someone checks them before they save.</dd></div>
-    <div><dt>Reports that build themselves</dt><dd>The spreadsheet someone remakes every Monday, ready before they sit down.</dd></div>
-    <div><dt>One page for the owner</dt><dd>Yesterday’s numbers and today’s calls on your phone or the office TV.</dd></div>
-  </dl></div></section>
-
-  <section class="custom"><div class="wrap">
-    <h2>Your business isn’t on the list?</h2>
-    <div><p>These products started the same way: someone was copying the same information from one program to another. If that sounds like your office, I can build the screen you’re missing.</p>
-    <p><a href="/contact?about=Something+custom">Tell me what you need</a></p></div>
-  </div></section>
-
-  <section class="start"><div class="wrap">
-    <h2>How it starts</h2>
+  <section class="h-start"><div class="h-copy"><h2>How it starts</h2></div>
     <ol>
       <li><h3>Show me one task</h3><p>15 minutes, by phone or at your office in Dallas-Fort Worth. You open what your team opens and I watch.</p></li>
       <li><h3>Try it for 30 days</h3><p>I set it up for one team and test it with your own work before anybody relies on it.</p></li>
       <li><h3>Decide</h3><p>We time the work before and after. If it didn’t do what we agreed on, you can stop.</p></li>
     </ol>
+  </section>
+
+  <section class="h-end"><div class="h-copy">
+    <h2>Show me the screens your team has open</h2>
+    <p>Give me 15 minutes. I’ll tell you which ones can go away, and which ones can’t.</p>
+    <p class="h-acts"><a class="pill" href="/contact">Book a walkthrough</a> <a class="pill line" href={text}>Text Rob 945-324-5252</a></p>
+    <p><a href="mailto:rob@fewerscreen.com">rob@fewerscreen.com</a></p>
   </div></section>
+  <script src="../scripts/films.js"></script>
 </Layout>

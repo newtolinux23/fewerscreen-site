@@ -3,7 +3,7 @@ import '@fontsource-variable/mona-sans/wdth.css';
 import '../styles/site.css';
 import Logo from '../components/Logo.astro';
 import { products } from '../data/products.js';
-const { title, description, closing = true, noindex = false } = Astro.props;
+const { title, description, closing = true, noindex = false, page = undefined } = Astro.props;
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
 const url = new URL(path, Astro.site).href;
 const here = (h) => (path === h ? 'page' : undefined);
@@ -27,8 +27,9 @@ const here = (h) => (path === h ? 'page' : undefined);
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <slot name="head" />
 </head>
-<body>
+<body class={page}>
   <a class="skip" href="#main">Skip to the page</a>
   <header class="top"><div class="wrap">
     <a class="logo" href="/" aria-label="FewerScreen home"><Logo /></a>
