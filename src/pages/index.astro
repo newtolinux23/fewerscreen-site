@@ -2,80 +2,40 @@
 import Layout from '../layouts/Layout.astro';
 import Film from '../components/Film.astro';
 import '../styles/home.css';
+import '../styles/cine.css';
 import { products } from '../data/products.js';
 const by = Object.fromEntries(products.map((p) => [p.slug, p]));
-const desk = by['sales-desk'], ops = by['terminal-ops'], fit = by.fitness, eats = by.kitchen;
-const steps = [
-  ['One route has no driver', 'It turns red the moment it’s open, so you see it before the trucks load.', 'open', 'Terminal Ops schedule with 11 of 12 routes covered and route 104 marked open'],
-  ['Tap it and see who can cover', 'Who usually runs it, who is off and who is already out, in one list.', 'sheet2', 'Terminal Ops list of drivers who can take the open route'],
-  ['12 of 12 covered', 'Share the lineup as a text or a picture and get on with the morning.', 'done', 'Terminal Ops schedule with 12 of 12 routes covered'],
-];
 const text = 'sms:+19453245252';
+const scenes = [
+  { id: 'dock', len: 3, alt: 'Plain white delivery vans pulling out of a lit terminal before sunrise', title: 'Covered before the trucks leave.', name: 'Terminal Ops', line: 'See the open route, tap it, pick a driver.', href: '/terminal-ops', app: { name: 'sched', phone: 'schedM', w: 1440, h: 900, pw: 780, ph: 1600, alt: 'Terminal Ops: an open route gets a driver and the day reaches 12 of 12 covered' } },
+  { id: 'plates', len: 3, alt: 'Close-ups of plates cooked by The Chef By The Cooper', title: 'The orders are already in the kitchen.', name: 'Eats', line: 'Customers order online. The kitchen sees what to cook.', href: '/kitchen', tall: true, app: { name: 'cook', w: 720, h: 1476, alt: 'Scrolling the weekly menu of The Chef By The Cooper on a phone' } },
+  { id: 'road', len: 3, alt: 'A plain blue truck driving down a highway at sunset', title: 'Paste the email. The load fills in.', name: 'Sales Desk', line: by['sales-desk'].title + '.', href: '/sales-desk', wide: true, app: { name: 'desk', phone: 'deskM', w: 1440, h: 900, pw: 780, ph: 900, alt: 'Sales Desk reads a pasted email and fills in the lane, weight and pickup date' } },
+  { id: 'gym', len: 3, alt: 'Weight plates sliding onto a barbell in a dark gym', title: 'For the club, and the person lifting.', name: 'Fitness Ops and RECOMP', line: 'Yesterday’s sign-ups for the owner. A training log for the member.', href: '/fitness', wide: true, app: { name: 'fit', w: 1440, h: 900, alt: 'Fitness Ops: sign-ups, a club leaderboard and today’s check-ins' } },
+];
 ---
-<Layout page="home" closing={false} title="FewerScreen | One screen for the work your team does all day" description="Apps, websites and sales leads for small businesses. Put what your team needs today on one screen instead of six tabs and a full inbox.">
-  <section class="h-hero">
-    <div class="h-copy">
-      <h1><span>Fewer screens.</span> <span>More business.</span></h1>
-      <p>Your team shouldn’t need six tabs and a full inbox to answer one question. FewerScreen puts what they need today in one place.</p>
-      <p class="h-acts"><a class="pill" href="/contact">Book a walkthrough</a> <a class="pill line" href={text}>Text Rob 945-324-5252</a></p>
-    </div>
-    <Film first name="heroD" phone="heroM" w={1920} h={1000} pw={780} ph={1180} alt="Six windows, including a group text, a spreadsheet and an inbox, turn into one Terminal Ops screen with every route covered" />
-  </section>
-
-  <div id="products">
-  <section class="h-ops" id="terminal-ops">
-    <div class="h-copy">
-      <h2>Terminal Ops</h2>
-      <p class="h-line">{ops.title}.</p>
-      <p>For {ops.who}.</p>
-    </div>
-    <div class="story" data-step="0"><div class="story-in">
-      <div class="screen">
-        {steps.map(([, , img, alt], i) => <picture class={`s${i}`}><source media="(max-width: 700px)" srcset={`/img/home/om-${img}.webp`} width="780" height="1600"><img src={`/img/home/od-${img}.webp`} alt={alt} width="2000" height="1250" loading="lazy"></picture>)}
+<Layout page="home cine" closing={false} title="FewerScreen | One screen for the work your team does all day" description="Apps, websites and sales leads for small businesses. Put what your team needs today on one screen instead of six tabs and a full inbox.">
+  <div class="reel"><span class="jump" id="products"></span><div class="stage">
+    <section class="shot s-wall" data-len="1.7">
+      <div class="cam"><Film first name="wall" phone="wallM" w={1600} h={900} pw={720} ph={1280} alt="A dark room full of screens turns off, one by one, until a single one is left" /></div>
+      <div class="ttl"><h1><span>Fewer screens.</span> <span>More business.</span></h1></div>
+    </section>
+    {scenes.map((s) => <section class={`shot s-${s.id}`} data-len={s.len} id={s.id}>
+      <div class="cam"><Film name={s.id} phone={`${s.id}M`} w={1600} h={900} pw={720} ph={1280} alt={s.alt} /></div>
+      <div class="ttl"><h2>{s.title}</h2></div>
+      <div class:list={['app', s.tall && 'tall', s.wide && 'wide']}>
+        <div class="screen"><Film {...s.app} /></div>
+        <div class="cap"><h3>{s.name}</h3><p>{s.line}</p><a class="pill" href={s.href}>See {s.name === 'Fitness Ops and RECOMP' ? 'Fitness' : s.name}</a></div>
       </div>
-      <ol class="says">{steps.map(([t, d], i) => <li class={`s${i}`}><h3>{t}</h3><p>{d}</p></li>)}</ol>
-    </div></div>
-    <div class="h-copy end">
-      <p>{ops.lead}</p>
-      <p class="h-acts"><a class="pill" href={ops.demo}>Try the demo</a> <a class="pill line" href="/terminal-ops">See Terminal Ops</a></p>
-      <p class="tiny">Made-up drivers and numbers. {ops.note}</p>
-    </div>
-  </section>
-
-  <section class="h-desk" id="sales-desk">
-    <div class="h-copy">
-      <h2>Sales Desk</h2>
-      <p class="h-line">Paste the shipper’s email. The load fills in.</p>
-      <p>For {desk.who}. {desk.lead}</p>
-      <p class="h-acts"><a class="pill" href={desk.demo}>Try the demo</a> <a class="pill line" href="/sales-desk">See Sales Desk</a></p>
-    </div>
-    <div class="screen grow"><Film name="desk" phone="deskM" w={1440} h={900} pw={780} ph={900} alt="Sales Desk reads a pasted email and fills in the lane, freight, weight and pickup date, using sample data" /></div>
-    <p class="tiny">Sample data. {desk.works}</p>
-  </section>
-
-  <section class="h-fit" id="fitness">
-    <div class="h-copy">
-      <h2>Fitness Ops and RECOMP</h2>
-      <p class="h-line">{fit.title}.</p>
-      <p>{fit.lead}</p>
-      <p class="h-acts"><a class="pill" href={fit.demo}>Try the demo</a> <a class="pill line" href="/fitness">See Fitness</a></p>
-    </div>
-    <div class="pair"><div class="screen grow"><Film name="fit" w={1440} h={900} alt="Fitness Ops showing yesterday’s sign-ups, a club leaderboard and today’s check-ins, using sample data" /></div>
-    <img class="hand" src={fit.img2} alt={fit.alt2} loading="lazy"></div>
-    <p class="tiny">Sample data. RECOMP is in development.</p>
-  </section>
-
-  <section class="h-eats" id="eats"><div class="h-two">
-    <div class="h-copy">
-      <h2>Eats</h2>
-      <p class="h-line">{eats.title}.</p>
-      <p>{eats.lead}</p>
-      <p class="h-acts"><a class="pill" href={eats.live}>Visit The Chef By The Cooper</a> <a class="pill line" href="/kitchen">See Eats</a></p>
-    </div>
-    <div class="hand-film"><Film name="cook" w={720} h={1476} alt="Scrolling the weekly menu on The Chef By The Cooper website on a phone" /></div>
-  </div></section>
-  </div>
-
+    </section>)}
+    <section class="shot s-end" data-len="1">
+      <div class="cam"><picture><source media="(max-width: 700px)" srcset="/video/endM.webp" width="720" height="1280"><img src="/video/end.webp" alt="The same room with every screen off" width="1600" height="900" loading="lazy"></picture></div>
+      <div class="ttl"><h2>Then you go home.</h2><p>Show me the screens your team has open. 15 minutes, by phone or in Dallas-Fort Worth.</p>
+        <p class="h-acts"><a class="pill" href="/contact">Book a walkthrough</a> <a class="pill line" href={text}>Text Rob 945-324-5252</a></p>
+        <p class="also">I can build a site like this for your business, too. <a href="#websites">See websites</a></p></div>
+    </section>
+    <p class="clock" aria-hidden="true">5:30 AM</p>
+  </div></div>
+  <div class="after">
   <section class="h-web" id="websites">
     <div class="h-copy">
       <h2>Websites with video</h2>
@@ -108,13 +68,10 @@ const text = 'sms:+19453245252';
       <li><h3>Try it for 30 days</h3><p>I set it up for one team and test it with your own work before anybody relies on it.</p></li>
       <li><h3>Decide</h3><p>We time the work before and after. If it didn’t do what we agreed on, you can stop.</p></li>
     </ol>
+    <p class="h-acts"><a class="pill" href="/contact">Book a walkthrough</a></p>
   </section>
-
-  <section class="h-end"><div class="h-copy">
-    <h2>Show me the screens your team has open</h2>
-    <p>Give me 15 minutes. I’ll tell you which ones can go away, and which ones can’t.</p>
-    <p class="h-acts"><a class="pill" href="/contact">Book a walkthrough</a> <a class="pill line" href={text}>Text Rob 945-324-5252</a></p>
-    <p><a href="mailto:rob@fewerscreen.com">rob@fewerscreen.com</a></p>
-  </div></section>
+  </div>
+  <p class="note">The app screens use made-up names and numbers. Menu photos are from The Chef By The Cooper. RECOMP is in development. {by['terminal-ops'].note}</p>
   <script src="../scripts/films.js"></script>
+  <script src="../scripts/cine.js"></script>
 </Layout>
