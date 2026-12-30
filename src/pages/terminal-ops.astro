@@ -1,23 +1,27 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Film from '../components/Film.astro';
+import ProductGuide from '../components/ProductGuide.astro';
 import '../styles/home.css';
 import '../styles/ops.css';
+import '../styles/sales.css';
 import { products } from '../data/products.js';
 const p = products.find((x) => x.slug === 'terminal-ops');
 const f = Object.fromEntries(p.features);
 const email = 'mailto:rob@fewerscreen.com', book = `/contact?about=${encodeURIComponent(p.about)}`;
 ---
-<Layout page="home ops" closing={false} title={`${p.name} for ${p.who} | FewerScreen`} description={p.lead}>
+<Layout page="home ops sales-ops" closing={false} ogImage="/img/terminal-today.webp" title={`${p.name} for ${p.who} | FewerScreen`} description={p.lead}>
   <section class="o-hero">
+    <div class="o-hero-inner wrap">
     <div class="h-copy">
       <p class="o-name">Terminal Ops</p>
       <h1>{p.title}</h1>
       <p>For {p.who}. {p.lead}</p>
-      <p class="h-acts"><a class="pill" href={p.demo}>Try the demo</a> <a class="pill line" href={email}>Email rob@fewerscreen.com</a></p>
+      <p class="h-acts"><a class="pill" href={book}>Book a walkthrough</a> <a class="pill line" href={p.demo}>Try the demo</a></p><p class="sales-hero-note">Explore sample routes, service scores and the driver view.</p>
     </div>
-    <div class="screen grow o-film"><Film first name="opsD" phone="opsM" w={1600} h={1000} pw={780} ph={1600} alt="The Terminal Ops morning screen: trucks leaving a 3D terminal, 12 of 12 routes covered, and tiles for service, complaints and requests" /></div>
-    <p class="tiny">The real app, with made-up drivers and numbers.</p>
+    <figure class="o-hero-visual"><div class="screen grow o-film"><Film first name="opsD" phone="opsM" w={1600} h={1000} pw={780} ph={1600} alt="The Terminal Ops morning screen: trucks leaving a 3D terminal, 12 of 12 routes covered, and tiles for service, complaints and requests" /></div>
+    <figcaption class="tiny">The real app, with made-up drivers and numbers.</figcaption></figure>
+    </div>
   </section>
 
   <section class="o-swap"><div class="h-copy">
@@ -53,6 +57,8 @@ const email = 'mailto:rob@fewerscreen.com', book = `/contact?about=${encodeURICo
     <dl class="o-also"><div><dt>Complaints</dt><dd>{f.Complaints}</dd></div><div><dt>Handbook</dt><dd>{f.Handbook}</dd></div></dl>
   </section>
 
+  <ProductGuide p={p} />
+
   <section class="h-start"><div class="h-copy"><h2>How it starts</h2></div>
     <ol>
       <li><h3>Show me your morning</h3><p>15 minutes, by phone or at your terminal in Dallas-Fort Worth. You open what you open and I watch.</p></li>
@@ -63,7 +69,7 @@ const email = 'mailto:rob@fewerscreen.com', book = `/contact?about=${encodeURICo
 
   <section class="h-end"><div class="h-copy">
     <h2>See it with your own routes</h2>
-    <p>Try the demo first, or show me your terminal and I’ll tell you what it can take over.</p>
+    <p>Bring your current lineup, service reports and truck checks to a 15-minute walkthrough.</p>
     <p class="h-acts"><a class="pill" href={book}>Book a walkthrough</a> <a class="pill line" href={email}>Email rob@fewerscreen.com</a></p>
     <p class="tiny">{p.note}</p>
   </div></section>

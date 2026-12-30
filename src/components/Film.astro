@@ -2,11 +2,11 @@
 // A silent, looping film. The still shows first; the video loads only when it is near the screen.
 const { name, phone, alt, w, h, pw, ph, first = false } = Astro.props;
 ---
-<div class="film" data-film={`/video/${name}.mp4`} data-film-phone={phone && `/video/${phone}.mp4`}>
+<div class="film off" data-film={`/video/${name}.mp4`} data-film-phone={phone && `/video/${phone}.mp4`}>
   <picture>
     {phone && <source media="(max-width: 700px)" srcset={`/video/${phone}.webp`} width={pw} height={ph}>}
     <img src={`/video/${name}.webp`} alt={alt} width={w} height={h} loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : undefined}>
   </picture>
   <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-  <button class="film-btn" type="button" aria-label="Pause video"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="i-play" d="M7 4.5v15l12-7.5z"/><path class="i-pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+  <button class="film-btn" type="button" aria-label="Play video" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="i-play" d="M7 4.5v15l12-7.5z"/><path class="i-pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
 </div>

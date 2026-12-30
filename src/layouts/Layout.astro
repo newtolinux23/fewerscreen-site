@@ -3,7 +3,7 @@ import '@fontsource-variable/mona-sans/wdth.css';
 import '../styles/site.css';
 import Logo from '../components/Logo.astro';
 import { products } from '../data/products.js';
-const { title, description, closing = true, noindex = false, page = undefined } = Astro.props;
+const { title, description, closing = true, noindex = false, page = undefined, ogImage = "/img/og.png" } = Astro.props;
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
 const url = new URL(path, Astro.site).href;
 const here = (h) => (path === h ? 'page' : undefined);
@@ -21,7 +21,7 @@ const here = (h) => (path === h ? 'page' : undefined);
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:url" content={url}>
-  <meta property="og:image" content="https://fewerscreen.com/img/og.png">
+  <meta property="og:image" content={new URL(ogImage, Astro.site).href}>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#1b66c4">
   <link rel="icon" href="/favicon.ico" sizes="48x48">

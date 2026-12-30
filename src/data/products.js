@@ -20,7 +20,7 @@ export const products = [
   },
   {
     slug: 'terminal-ops', name: 'Terminal Ops', who: 'FedEx Ground contractors and other route operators', color: '#12a5b8',
-    title: 'Know every route is covered before the trucks leave',
+    title: 'Every route covered before the trucks leave',
     lead: 'The lineup, service scores, complaints and truck checks in one app. Drivers get their own simple view on their phone.',
     instead: ['The schedule in a group text', 'Yesterday’s report in a PDF', 'Paper truck inspections'],
     img: '/img/terminal-schedule.webp', alt: 'Terminal Ops weekly schedule showing 12 of 12 routes covered, using made-up drivers',

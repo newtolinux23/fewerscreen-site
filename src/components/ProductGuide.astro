@@ -1,0 +1,35 @@
+---
+import { conversion, bookUrl } from '../data/conversion.js';
+import '../styles/sales.css';
+const { p } = Astro.props;
+const guide = conversion[p.slug];
+const faq = [
+  ...guide.faqs,
+  ['How much does it cost?', 'A one-time setup fee, then a flat monthly fee for the whole team. You get both numbers in writing before work starts.'],
+  ...(p.slug !== 'terminal-ops' ? [['How do we get started?', 'We agree on a goal and test the app with one team for 30 days. We time the work before and after, then you decide whether to keep it.']] : []),
+];
+---
+<section class="sales-guide" id="try-it">
+  <div class="wrap">
+    <div class="sales-guide-head">
+      <h2>{p.demo ? 'See what it can do, in three steps.' : 'See how an order becomes a day’s work.'}</h2>
+      <p>{guide.demoHint}</p>
+    </div>
+    <ol class="sales-steps">
+      {guide.steps.map(([title, detail], i) => <li><span class="step-number" aria-hidden="true">{i + 1}</span><h3>{title}</h3><p>{detail}</p></li>)}
+    </ol>
+    <p class="sales-actions">
+      <a class="btn" href={bookUrl(p.about)}>Book a walkthrough</a>
+      {p.demo ? <a class="sales-secondary" href={p.demo}>Open the {p.short ?? p.name} demo</a> : <a class="sales-secondary" href={p.live}>View the live ordering website</a>}
+    </p>
+    <p class="sales-fine">{p.demo ? 'Explore with sample data before sharing anything about your business.' : 'You can view the menu without placing an order.'}</p>
+  </div>
+</section>
+<section class="sales-faq" aria-labelledby="faq-heading">
+  <div class="wrap">
+    <div><h2 id="faq-heading">Questions before you start?</h2><p>Get the details before you book a call.</p><a href="/pricing">How pricing works</a></div>
+    <div class="sales-faq-list">
+      {faq.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+    </div>
+  </div>
+</section>

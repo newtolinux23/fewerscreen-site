@@ -1,8 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { products } from '../data/products.js';
+import { bookUrl } from '../data/conversion.js';
+import '../styles/sales.css';
 ---
 <Layout title="Pricing | FewerScreen" description="One setup fee, then a flat monthly fee for the whole team. Both numbers in writing before any work starts.">
-  <section class="page-head"><div class="wrap"><h1>One setup fee, then one flat monthly fee</h1><p class="lead">The monthly fee covers the whole team. You get both numbers in writing after we talk and before any work starts.</p><p class="acts"><a class="btn" href="/contact">Get a price</a></p></div></section>
+  <section class="page-head"><div class="wrap"><h1>One setup fee, then one flat monthly fee</h1><p class="lead">The monthly fee covers the whole team. You get both numbers in writing after we talk and before any work starts.</p><p class="acts"><a class="btn" href="/contact">Request a quote</a> <a href="/#products">Explore the apps</a></p></div></section>
+  <section class="features"><div class="wrap"><h2>Get a quote for your product</h2><p>Tell us which app or service you are interested in. We'll discuss your workflow and give you a written quote.</p>
+  <ul class="sales-quote-options">{products.map((p) => <li><a href={bookUrl(p.about)}>Get a {p.name} quote <span aria-hidden="true">›</span></a></li>)}<li><a href={bookUrl('A website')}>Get a website quote <span aria-hidden="true">›</span></a></li><li><a href={bookUrl('Sales leads')}>Get a sales leads quote <span aria-hidden="true">›</span></a></li></ul></div></section>
   <section class="features"><div class="wrap"><h2>What you pay for</h2><dl>
     <div><dt>Setup, paid once</dt><dd>A look at how your team works today, the setup, bringing in your lists, testing with your own work, and training.</dd></div>
     <div><dt>Every month</dt><dd>The app, hosting, fixes, support from me, and logins for new hires.</dd></div>

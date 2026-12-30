@@ -4,6 +4,8 @@ import ComingSoon from '../components/ComingSoon.astro';
 import Film from '../components/Film.astro';
 import '../styles/home.css';
 import '../styles/guide.css';
+import '../styles/sales.css';
+import { conversion, bookUrl } from '../data/conversion.js';
 import { products } from '../data/products.js';
 const by = Object.fromEntries(products.map((p) => [p.slug, p]));
 const email = 'mailto:rob@fewerscreen.com';
@@ -13,7 +15,7 @@ const ops = by['terminal-ops'], desk = by['sales-desk'], fit = by.fitness, eats 
 const doors = [
   ['terminal-ops', 'track', 'Delivery routes', 'Terminal Ops', 'See every route, stop and pickup while the day is still going.'],
   ['sales-desk', 'road', 'A freight brokerage', 'Sales Desk', 'Shippers, quotes and loads on one desk. New leads too.'],
-  ['fitness', 'gym', 'A gym or training business', 'Fitness Ops and RECOMP', 'For gym owners, personal trainers and wellness studios.'],
+  ['fitness', 'gym', 'A gym or training business', 'Fitness Ops and RECOMP', 'See membership activity, training sales and the follow-ups that need attention.'],
   ['eats', 'plates', 'Meal prep or catering', 'Eats', 'The operations manager for a small kitchen.'],
   ['websites', 'hair', 'Any local business', 'Websites with video', 'Link pages and full websites that show your work.'],
   ['sales-leads', null, 'A business that needs customers', 'Sales leads', 'Companies worth calling, with the pitch already written.'],
@@ -40,21 +42,23 @@ const apps = [
 ];
 const kindsOf = ['Barbers', 'Nail salons', 'Roofers', 'Cleaners', 'Food trucks', 'Churches', 'Mechanics', 'Photographers', 'Boutiques', 'Movers', 'Landscapers', 'Daycares'];
 ---
-<Layout page="home guide" closing={false} title="FewerScreen | Fewer screens. Easier work." description="Apps, websites and sales leads for small businesses. Put what your team needs today on one screen instead of six tabs and a full inbox.">
+<Layout page="home guide sales-home" closing={false} title="FewerScreen | Fewer screens. Easier work." description="Business operations software for delivery contractors, freight brokers, gyms and kitchens. Explore real apps, book a walkthrough and test with your own team.">
   <section class="g-hero">
     <div class="g-say">
       <h1><span>Fewer screens.</span> <span>Easier work.</span></h1>
-      <p>FewerScreen builds the one app your company keeps open all day. Your schedule, orders and customers are in it, so nobody has to dig through six tabs and a group text to get an answer.</p>
-      <p class="h-acts"><a class="pill" href="#products">See what we build</a> <a class="pill line" href={email}>Email rob@fewerscreen.com</a></p>
+      <p>Bring your schedule, customers and daily operations into one app. Spend less time switching between screens and more time running your business.</p>
+      <p class="h-acts"><a class="pill" href="#products">Find your app</a> <a class="pill line" href="/contact">Book a walkthrough</a></p>
+      <p class="sales-hero-note">Live app demos. A 30-day pilot. Flat monthly app pricing.</p>
     </div>
     <div class="g-film"><Film first name="one" phone="oneM" w={1600} h={820} pw={900} ph={1000} alt="A dozen work screens, from group texts to spreadsheets, fly into one screen called Today, and its list gets checked off" /></div>
   </section>
 
   <section class="g-doors" id="products">
-    <h2>What do you run?</h2>
+    <h2>Find the right app for your business.</h2>
+    <p class="sales-section-intro">Start with your industry. See what the software can take off your hands.</p>
     <ul>{doors.map(([id, img, who, name, line]) => <li><a href={`#${id}`}>
       <span class={`pic${img ? '' : ' none'}`}>{img ? <img class={img} src={`/video/${img}.webp`} alt="" width="640" height="360" loading="lazy"> : <span class="rows" aria-hidden="true"><i></i><i></i><i></i></span>}</span>
-      <span class="txt"><strong>{who}</strong><b>{name}</b><span>{line}</span></span></a></li>)}</ul>
+      <span class="txt"><b>{who}</b><strong>{name}</strong><span>{line}</span><span class="door-action">Explore {name} <span aria-hidden="true">›</span></span></span></a></li>)}</ul>
   </section>
 
   {apps.map((a) => <section class={`g-app a-${a.id}`} id={a.id}>
@@ -64,7 +68,9 @@ const kindsOf = ['Barbers', 'Nail salons', 'Roofers', 'Cleaners', 'Food trucks',
       <div class="g-what">
         <h3>{a.title}</h3>
         <p>{a.lead}</p>
-        <p class="h-acts">{a.demo ? <a class="pill" href={a.demo}>Try the demo</a> : <a class="pill" href={a.live}>Visit The Chef By The Cooper</a>} <a class="pill line" href={`/${a.p.slug}`}>More about {a.p.short ?? a.p.name}</a></p>
+        <p class="sales-demo-hint">{conversion[a.p.slug].demoHint}</p>
+        <p class="h-acts"><a class="pill" href={bookUrl(a.p.about)} aria-label={`Book a walkthrough for ${a.p.name}`}>Book a walkthrough</a> {a.demo ? <a class="pill line" href={a.demo} aria-label={`Try the ${a.p.name} demo`}>Try the demo</a> : <a class="pill line" href={a.live}>Visit the live site</a>}</p>
+        <p class="sales-detail-link"><a href={`/${a.p.slug}`}>Explore {a.p.short ?? a.p.name} features and FAQ <span aria-hidden="true">›</span></a></p>
       </div>
       {a.two ? <div class="phones">
         <figure><div class="screen"><Film name="cook" w={720} h={1476} alt="Scrolling the weekly menu on The Chef By The Cooper website on a phone" /></div><figcaption>What your customers see</figcaption></figure>
@@ -73,6 +79,7 @@ const kindsOf = ['Barbers', 'Nail salons', 'Roofers', 'Cleaners', 'Food trucks',
     </div>
     <dl class="g-points">{a.points.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
     {a.note && <p class="tiny">{a.note}</p>}
+    {a.two && <aside class="sales-proof wrap"><div><p class="sales-proof-label">In use today</p><h3>The Chef By The Cooper</h3><p>Customers of this Arlington meal-prep kitchen can order from its bilingual website. Eats organizes those orders in the kitchen.</p></div><a class="sales-secondary" href={a.live}>See the live website</a></aside>}
     {a.leads && <ComingSoon />}
     {a.leads && <div class="g-leads" id="sales-leads">
       <div><h2>Sales leads for brokers, and for any other business</h2>
@@ -113,7 +120,7 @@ const kindsOf = ['Barbers', 'Nail salons', 'Roofers', 'Cleaners', 'Food trucks',
         <h3>A mobile detailer</h3><p>Packages, before and after photos, and a price request that lands in your texts.</p></article>
     </div>
     <div class="any"><p>Yours isn’t here? It can still look this good.</p><ul>{kindsOf.map((k) => <li>{k}</li>)}</ul></div>
-    <p class="h-acts mid"><a class="pill" href="/contact?about=A+website">Get a website</a> <a class="pill line" href="/websites">See websites</a></p>
+    <p class="h-acts mid"><a class="pill" href="/contact?about=A+website">Request a website quote</a> <a class="pill line" href="/websites">See website services</a></p>
     <p class="tiny">These are design samples for made-up businesses. The food photos are from The Chef By The Cooper.</p>
   </section>
 
@@ -125,12 +132,12 @@ const kindsOf = ['Barbers', 'Nail salons', 'Roofers', 'Cleaners', 'Food trucks',
       <li><h3>Try it for 30 days</h3><p>We set it up for one team and test it with your own work before anybody relies on it.</p></li>
       <li><h3>Decide</h3><p>We time the work before and after. If it didn’t do what we agreed on, you can stop.</p></li>
     </ol>
-    <p class="g-price">One setup fee, then one flat monthly fee for the whole team. You get both numbers in writing before any work starts. <a href="/pricing">See how pricing works</a></p>
+    <div class="g-price sales-price"><div><h3>One setup fee. One flat monthly fee.</h3><p>For apps, the monthly price covers the whole team. Get both numbers in writing before any work starts.</p></div><a class="pill line" href="/pricing">See how pricing works</a></div>
   </section>
 
   <section class="h-end"><div class="h-copy">
-    <h2>Show us the screens your team has open</h2>
-    <p>Give us 15 minutes. We’ll tell you which ones can go away, and which ones can’t.</p>
+    <h2>Let’s make your workday easier.</h2>
+    <p>Show Rob one task that takes too many screens. In a 15-minute walkthrough, we’ll see which ones can go away, and which ones can’t.</p>
     <p class="h-acts"><a class="pill" href="/contact">Book a walkthrough</a> <a class="pill line" href={email}>Email rob@fewerscreen.com</a></p>
   </div></section>
   <script src="../scripts/films.js"></script>
