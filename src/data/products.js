@@ -2,9 +2,9 @@ export const products = [
   {
     slug: 'sales-desk', name: 'Sales Desk', who: 'freight brokers', color: '#ff6a2b',
     title: 'Every shipper, quote and load on one desk',
-    works: 'Connects with Outlook, Tai TMS and Truckstop. Exports to Excel.',
+    works: 'Exports to Excel.',
     lead: 'Reps see who to call next and quote from the same page. The owner sees how the day is going without asking around.',
-    instead: ['Retyping emailed loads into Tai', 'The call list in a spreadsheet', 'Old quotes buried in email', 'Asking each rep for their numbers'],
+    instead: ['Typing out every load from an email', 'The call list in a spreadsheet', 'Old quotes buried in email', 'Asking each rep for their numbers'],
     img: '/img/desk-home.webp', alt: 'Sales Desk home page with calls, quotes, margin and follow-ups due today, using sample data',
     img2: '/img/desk-tv.webp', alt2: 'Sales Desk office TV board with a rep leaderboard, using sample data', cap2: 'The office TV board. Sample data.',
     demo: 'https://desk.fewerscreen.com/?demo', about: 'Sales Desk',
@@ -16,7 +16,7 @@ export const products = [
       ['Approvals and chat', 'Reps ask for a price approval and managers answer in the same place.'],
       ['TV board', "The day's calls, quotes, bookings and margin on the office wall."],
     ],
-    note: 'You keep Tai, Truckstop and Outlook. We set up the Tai and Outlook connection during your first 30 days. It needs your Tai API key and approval from your Microsoft 365 admin.',
+    note: 'You keep Tai, Truckstop and Outlook. Sales Desk doesn’t connect to them yet. We’re building that now. When it’s ready it will need your Tai API key and approval from your Microsoft 365 admin.',
   },
   {
     slug: 'terminal-ops', name: 'Terminal Ops', who: 'FedEx Ground contractors and other route operators', color: '#12a5b8',

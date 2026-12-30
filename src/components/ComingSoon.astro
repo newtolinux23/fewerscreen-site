@@ -1,0 +1,17 @@
+---
+const fields = [['Pickup', 'Houston, TX'], ['Delivery', 'Tulsa, OK'], ['Truck', '48-foot flatbed'], ['Freight', 'Steel coils, 44,000 lb'], ['Pickup date', 'Tuesday, 8 am']];
+---
+<div class="g-soon" id="integrations">
+  <div class="s-head"><p class="soon">Coming soon</p>
+    <h2>One click fills the load.</h2>
+    <p>We’re connecting Sales Desk to Outlook, Tai TMS and Truckstop. Open the shipper’s email, click once, and the load is written up for you to check. Then it goes to Tai and out to Truckstop without anyone typing it again.</p></div>
+  <div class="s-run" role="img" aria-label="Preview of the coming connection: one click on an Outlook email fills in a load in Tai, and the load is then posted to Truckstop">
+    <div class="s-card s-mail"><b>Outlook</b><strong>Flatbed needed Tuesday</strong>
+      <p>Hi, we have <mark>steel coils, 44,000 lb</mark> going from <mark>Houston</mark> to <mark>Tulsa</mark>. Needs a <mark>48-foot flatbed</mark>, pickup <mark>Tuesday at 8 am</mark>. What’s your rate?</p>
+      <u>Fill the load<svg viewBox="0 0 24 24" width="30" height="30"><path d="M5 2l14 11-6.4.9 3.6 6.8-3 1.5-3.5-6.9L5 19.6z" fill="#132238" stroke="#fff" stroke-width="1.6"/></svg></u></div>
+    <div class="s-card s-load"><b>Tai TMS</b><dl>{fields.map(([a, b], i) => <div style={`--i:${i}`}><dt>{a}</dt><dd><span>{b}</span></dd></div>)}</dl></div>
+    <div class="s-card s-post"><b>Truckstop</b><p class="lane">Houston to Tulsa</p><p>48-foot flatbed, Tuesday</p><em>Load posted</em></div>
+  </div>
+  <p class="s-any"><strong>Use a different program?</strong> Tell us which one. We build connections for other systems too, and we’ll check what yours allows first. <a href="/contact?about=Something+custom">Ask about your system</a></p>
+  <p class="tiny">This is a preview with a made-up load. These connections aren’t working yet. What works today: paste the email into Sales Desk and the load fills in there. Outlook, Tai and Truckstop belong to their owners, and FewerScreen isn’t affiliated with them.</p>
+</div>

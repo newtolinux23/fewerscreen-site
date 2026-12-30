@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ComingSoon from '../components/ComingSoon.astro';
 import Film from '../components/Film.astro';
 import '../styles/home.css';
 import '../styles/guide.css';
@@ -72,6 +73,7 @@ const kindsOf = ['Barbers', 'Nail salons', 'Roofers', 'Cleaners', 'Food trucks',
     </div>
     <dl class="g-points">{a.points.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
     {a.note && <p class="tiny">{a.note}</p>}
+    {a.leads && <ComingSoon />}
     {a.leads && <div class="g-leads" id="sales-leads">
       <div><h2>Sales leads for brokers, and for any other business</h2>
         <p>Need somebody to call? We look up companies that ship the kind of freight you move, find out who to ask for and write the first email. The list can go straight into Sales Desk with follow-ups set.</p>
