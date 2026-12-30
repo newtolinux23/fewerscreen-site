@@ -4,6 +4,15 @@ const button = form.querySelector('button');
 const need = document.getElementById('f-need');
 const about = new URLSearchParams(location.search).get('about');
 if (about && [...need.options].some((o) => o.value === about)) need.value = about;
+const selected = document.getElementById('selected-product');
+const updateInterest = () => {
+  const value = need.value;
+  selected.hidden = !value || value === 'Not sure yet';
+  selected.textContent = selected.hidden ? '' : `Your interest: ${value}`;
+};
+need.addEventListener('change', updateInterest);
+form.addEventListener('reset', () => requestAnimationFrame(updateInterest));
+updateInterest();
 
 const tell = (text, tone = '') => { say.textContent = text; say.className = `full say ${tone}`; };
 
