@@ -6,7 +6,7 @@ import '../styles/ops.css';
 import { products } from '../data/products.js';
 const p = products.find((x) => x.slug === 'terminal-ops');
 const f = Object.fromEntries(p.features);
-const text = 'sms:+19453245252', book = `/contact?about=${encodeURIComponent(p.about)}`;
+const email = 'mailto:rob@fewerscreen.com', book = `/contact?about=${encodeURIComponent(p.about)}`;
 ---
 <Layout page="home ops" closing={false} title={`${p.name} for ${p.who} | FewerScreen`} description={p.lead}>
   <section class="o-hero">
@@ -14,7 +14,7 @@ const text = 'sms:+19453245252', book = `/contact?about=${encodeURIComponent(p.a
       <p class="o-name">Terminal Ops</p>
       <h1>{p.title}</h1>
       <p>For {p.who}. {p.lead}</p>
-      <p class="h-acts"><a class="pill" href={p.demo}>Try the demo</a> <a class="pill line" href={text}>Text Rob 945-324-5252</a></p>
+      <p class="h-acts"><a class="pill" href={p.demo}>Try the demo</a> <a class="pill line" href={email}>Email rob@fewerscreen.com</a></p>
     </div>
     <div class="screen grow o-film"><Film first name="opsD" phone="opsM" w={1600} h={1000} pw={780} ph={1600} alt="The Terminal Ops morning screen: trucks leaving a 3D terminal, 12 of 12 routes covered, and tiles for service, complaints and requests" /></div>
     <p class="tiny">The real app, with made-up drivers and numbers.</p>
@@ -64,7 +64,7 @@ const text = 'sms:+19453245252', book = `/contact?about=${encodeURIComponent(p.a
   <section class="h-end"><div class="h-copy">
     <h2>See it with your own routes</h2>
     <p>Try the demo first, or show me your terminal and I’ll tell you what it can take over.</p>
-    <p class="h-acts"><a class="pill" href={book}>Book a walkthrough</a> <a class="pill line" href={text}>Text Rob 945-324-5252</a></p>
+    <p class="h-acts"><a class="pill" href={book}>Book a walkthrough</a> <a class="pill line" href={email}>Email rob@fewerscreen.com</a></p>
     <p class="tiny">{p.note}</p>
   </div></section>
   <script src="../scripts/films.js"></script>

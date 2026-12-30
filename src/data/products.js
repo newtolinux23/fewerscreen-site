@@ -24,7 +24,7 @@ export const products = [
     lead: 'The lineup, service scores, complaints and truck checks in one app. Drivers get their own simple view on their phone.',
     instead: ['The schedule in a group text', 'Yesterday’s report in a PDF', 'Paper truck inspections'],
     img: '/img/terminal-schedule.webp', alt: 'Terminal Ops weekly schedule showing 12 of 12 routes covered, using made-up drivers',
-    demo: 'https://ops.fewerscreen.com/?demo&from=Rob&tel=%2B19453245252', about: 'Terminal Ops',
+    demo: 'https://ops.fewerscreen.com/?demo', about: 'Terminal Ops',
     features: [
       ['Schedule', 'Tap a route to change the driver, then share the lineup as text or a picture.'],
       ['Service', 'Daily results for each driver, with a thank-you or coaching text ready to edit.'],

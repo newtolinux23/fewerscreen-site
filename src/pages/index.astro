@@ -2,76 +2,134 @@
 import Layout from '../layouts/Layout.astro';
 import Film from '../components/Film.astro';
 import '../styles/home.css';
-import '../styles/cine.css';
+import '../styles/guide.css';
 import { products } from '../data/products.js';
 const by = Object.fromEntries(products.map((p) => [p.slug, p]));
-const text = 'sms:+19453245252';
-const scenes = [
-  { id: 'dock', len: 3, alt: 'Plain white delivery vans pulling out of a lit terminal before sunrise', title: 'Covered before the trucks leave.', name: 'Terminal Ops', line: 'See the open route, tap it, pick a driver.', href: '/terminal-ops', app: { name: 'sched', phone: 'schedM', w: 1440, h: 900, pw: 780, ph: 1600, alt: 'Terminal Ops: an open route gets a driver and the day reaches 12 of 12 covered' } },
-  { id: 'plates', len: 3, alt: 'Close-ups of plates cooked by The Chef By The Cooper', title: 'The orders are already in the kitchen.', name: 'Eats', line: 'Customers order online. The kitchen sees what to cook.', href: '/kitchen', tall: true, app: { name: 'cook', w: 720, h: 1476, alt: 'Scrolling the weekly menu of The Chef By The Cooper on a phone' } },
-  { id: 'road', len: 3, alt: 'A plain blue truck driving down a highway at sunset', title: 'Paste the email. The load fills in.', name: 'Sales Desk', line: by['sales-desk'].title + '.', href: '/sales-desk', wide: true, app: { name: 'desk', phone: 'deskM', w: 1440, h: 900, pw: 780, ph: 900, alt: 'Sales Desk reads a pasted email and fills in the lane, weight and pickup date' } },
-  { id: 'gym', len: 3, alt: 'Weight plates sliding onto a barbell in a dark gym', title: 'For the club, and the person lifting.', name: 'Fitness Ops and RECOMP', line: 'Yesterday’s sign-ups for the owner. A training log for the member.', href: '/fitness', wide: true, app: { name: 'fit', w: 1440, h: 900, alt: 'Fitness Ops: sign-ups, a club leaderboard and today’s check-ins' } },
+const email = 'mailto:rob@fewerscreen.com';
+const pick = (p, names) => p.features.filter(([n]) => names.includes(n));
+const ops = by['terminal-ops'], desk = by['sales-desk'], fit = by.fitness, eats = by.kitchen;
+// What do you run? Every offer on one screen, each one a jump to its section.
+const doors = [
+  ['terminal-ops', 'track', 'Delivery routes', 'Terminal Ops', 'See every route, stop and pickup while the day is still going.'],
+  ['sales-desk', 'road', 'A freight brokerage', 'Sales Desk', 'Shippers, quotes and loads on one desk. New leads too.'],
+  ['fitness', 'gym', 'A gym or training business', 'Fitness Ops and RECOMP', 'For gym owners, personal trainers and wellness studios.'],
+  ['eats', 'plates', 'Meal prep or catering', 'Eats', 'The operations manager for a small kitchen.'],
+  ['websites', 'hair', 'Any local business', 'Websites with video', 'Link pages and full websites that show your work.'],
+  ['sales-leads', null, 'A business that needs customers', 'Sales leads', 'Companies worth calling, with the pitch already written.'],
 ];
+const apps = [
+  { p: ops, id: 'terminal-ops', film: 'track', alt: 'A city map at night. A white van follows its route and each stop turns green as it is delivered', title: 'Know where the day stands without calling a driver.',
+    lead: 'Terminal Ops shows which routes are covered, how many stops are left and which pickups close soon. Drivers get their own simple view on their phone.',
+    shot: { name: 'sched', phone: 'schedM', w: 1440, h: 900, pw: 780, ph: 1600, alt: 'Terminal Ops: tapping an open route and picking a driver, which brings the day to 12 of 12 covered' },
+    cap: 'A route with no driver turns red before the trucks load. Tap it to see who usually runs it, who is off and who is already out.',
+    points: [['Live progress', 'Stops done and stops left on every route, on a page you can share with your managers.'], ['Tracking', 'Drivers can share their location from the stop list, so you see the van on the map.'], ['Pickups', 'Each pickup window counts down. You hear about a tight one while there’s time to fix it.'], ['Service', 'Yesterday’s results for each driver, with a thank-you or coaching text ready to edit.'], ['Complaints', 'Open customer cases, how urgent they are and how each one ended.'], ['Schedule', 'Change a driver with one tap, then send the lineup as a text or a picture.']],
+    demo: ops.demo, note: `The map film is an illustration. Drivers and numbers are made up. ${ops.note}` },
+  { p: desk, id: 'sales-desk', film: 'road', alt: 'A blue flatbed truck hauling steel coils on a highway at sunset', title: 'Paste the shipper’s email. The load fills in.', lead: desk.lead, leads: true,
+    shot: { name: 'desk', phone: 'deskM', w: 1440, h: 900, pw: 780, ph: 900, alt: 'Sales Desk reads a pasted email and fills in the lane, freight, weight and pickup date' },
+    cap: 'Paste an email and press one button. The lane, weight and dates fill in, ready to quote.', points: pick(desk, ['Follow-ups', 'Rate check', 'TV board']), demo: desk.demo, note: `Sample data. ${desk.works}` },
+  { p: fit, id: 'fitness', who: 'gyms, personal trainers and wellness studios', film: 'gym', alt: 'Weight plates sliding onto a barbell', title: 'Run the business and still have time to coach.',
+    lead: 'Fitness Ops opens on yesterday’s sign-ups, cancellations and training sales. RECOMP is the training log your clients keep on their phone. We’re building them to work together.',
+    shot: { name: 'fit', w: 1440, h: 900, alt: 'Fitness Ops showing yesterday’s sign-ups, a club leaderboard and today’s check-ins' }, extra: true,
+    cap: 'Fitness Ops for the business, RECOMP in the client’s hand.',
+    points: [['Gym owners', 'Failed payments, members who stopped coming, and where the month will land at today’s rate.'], ['Personal trainers', 'Sessions, packages, renewals and one-on-one notes. Clients log their lifts, cardio and body weight.'], ['Wellness studios', 'Memberships, check-ins, and assessments you can save, compare and print.']], demo: fit.demo, note: 'Sample data. RECOMP is still in development, so ask to see it on a call.' },
+  { p: eats, id: 'eats', film: 'plates', alt: 'Close-ups of Puerto Rican plates', title: 'The operations manager your kitchen doesn’t have yet.',
+    lead: 'Orders come in from your website and Eats works out the rest: what to buy, how much to cook, where it goes and what you made. Think of it as the brain of the business. You still do the cooking.', two: true,
+    points: [['Writes the grocery list', 'It adds up the ingredients for every plate ordered and sorts them by aisle.'], ['Sorts the orders', 'Grouped by delivery day, with allergies and special requests where the cook will see them.'], ['Keeps the money straight', 'Type in what you spend. You see sales, food cost and profit, with a PDF for the week or the month.'], ['Tells you what needs doing', 'How many plates to plan for, which regulars haven’t ordered and who still owes you.'], ['Runs the delivery list', 'Every stop with its address, what goes in the bag and what to collect.'], ['Listens to customers', 'Short surveys before and after they eat, with the answers next to the order.']], live: eats.live,
+    note: 'Kitchen app shown with made-up orders. The website is The Chef By The Cooper, a Puerto Rican meal prep kitchen in Arlington that takes orders with Eats today.' },
+];
+const kindsOf = ['Barbers', 'Nail salons', 'Roofers', 'Cleaners', 'Food trucks', 'Churches', 'Mechanics', 'Photographers', 'Boutiques', 'Movers', 'Landscapers', 'Daycares'];
 ---
-<Layout page="home cine" closing={false} title="FewerScreen | One screen for the work your team does all day" description="Apps, websites and sales leads for small businesses. Put what your team needs today on one screen instead of six tabs and a full inbox.">
-  <div class="reel"><span class="jump" id="products"></span><div class="stage">
-    <section class="shot s-wall" data-len="1.7">
-      <div class="cam"><Film first name="wall" phone="wallM" w={1600} h={900} pw={720} ph={1280} alt="A dark room full of screens turns off, one by one, until a single one is left" /></div>
-      <div class="ttl"><h1><span>Fewer screens.</span> <span>More business.</span></h1></div>
-    </section>
-    {scenes.map((s) => <section class={`shot s-${s.id}`} data-len={s.len} id={s.id}>
-      <div class="cam"><Film name={s.id} phone={`${s.id}M`} w={1600} h={900} pw={720} ph={1280} alt={s.alt} /></div>
-      <div class="ttl"><h2>{s.title}</h2></div>
-      <div class:list={['app', s.tall && 'tall', s.wide && 'wide']}>
-        <div class="screen"><Film {...s.app} /></div>
-        <div class="cap"><h3>{s.name}</h3><p>{s.line}</p><a class="pill" href={s.href}>See {s.name === 'Fitness Ops and RECOMP' ? 'Fitness' : s.name}</a></div>
+<Layout page="home guide" closing={false} title="FewerScreen | Fewer screens. Easier work." description="Apps, websites and sales leads for small businesses. Put what your team needs today on one screen instead of six tabs and a full inbox.">
+  <section class="g-hero">
+    <div class="g-say">
+      <h1><span>Fewer screens.</span> <span>Easier work.</span></h1>
+      <p>FewerScreen builds the one app your company keeps open all day. Your schedule, orders and customers are in it, so nobody has to dig through six tabs and a group text to get an answer.</p>
+      <p class="h-acts"><a class="pill" href="#products">See what we build</a> <a class="pill line" href={email}>Email rob@fewerscreen.com</a></p>
+    </div>
+    <div class="g-film"><Film first name="one" phone="oneM" w={1600} h={820} pw={900} ph={1000} alt="A dozen work screens, from group texts to spreadsheets, fly into one screen called Today, and its list gets checked off" /></div>
+  </section>
+
+  <section class="g-doors" id="products">
+    <h2>What do you run?</h2>
+    <ul>{doors.map(([id, img, who, name, line]) => <li><a href={`#${id}`}>
+      <span class={`pic${img ? '' : ' none'}`}>{img ? <img class={img} src={`/video/${img}.webp`} alt="" width="640" height="360" loading="lazy"> : <span class="rows" aria-hidden="true"><i></i><i></i><i></i></span>}</span>
+      <span class="txt"><strong>{who}</strong><b>{name}</b><span>{line}</span></span></a></li>)}</ul>
+  </section>
+
+  {apps.map((a) => <section class={`g-app a-${a.id}`} id={a.id}>
+    <div class="band"><Film name={a.film} phone={`${a.film}S`} w={1600} h={900} pw={960} ph={540} alt={a.alt} />
+      <div class="band-t"><h2>{a.p.name}</h2><p>For {a.who ?? a.p.who}</p></div></div>
+    <div class={`g-body${a.two ? ' two' : ''}`}>
+      <div class="g-what">
+        <h3>{a.title}</h3>
+        <p>{a.lead}</p>
+        <p class="h-acts">{a.demo ? <a class="pill" href={a.demo}>Try the demo</a> : <a class="pill" href={a.live}>Visit The Chef By The Cooper</a>} <a class="pill line" href={`/${a.p.slug}`}>More about {a.p.short ?? a.p.name}</a></p>
       </div>
-    </section>)}
-    <section class="shot s-end" data-len="1">
-      <div class="cam"><picture><source media="(max-width: 700px)" srcset="/video/endM.webp" width="720" height="1280"><img src="/video/end.webp" alt="The same room with every screen off" width="1600" height="900" loading="lazy"></picture></div>
-      <div class="ttl"><h2>Then you go home.</h2><p>Show me the screens your team has open. 15 minutes, by phone or in Dallas-Fort Worth.</p>
-        <p class="h-acts"><a class="pill" href="/contact">Book a walkthrough</a> <a class="pill line" href={text}>Text Rob 945-324-5252</a></p>
-        <p class="also">I can build a site like this for your business, too. <a href="#websites">See websites</a></p></div>
-    </section>
-    <p class="clock" aria-hidden="true">5:30 AM</p>
-  </div></div>
-  <div class="after">
+      {a.two ? <div class="phones">
+        <figure><div class="screen"><Film name="cook" w={720} h={1476} alt="Scrolling the weekly menu on The Chef By The Cooper website on a phone" /></div><figcaption>What your customers see</figcaption></figure>
+        <figure><div class="screen"><Film name="eatsops" w={720} h={1476} alt="The Eats app: plates booked, a grocery list by aisle, the prep sheet and the month’s profit" /></div><figcaption>What you see</figcaption></figure>
+      </div> : <figure><div class="g-shot"><div class="screen"><Film {...a.shot} /></div>{a.extra && <img class="hand" src={fit.img2} alt={fit.alt2} width="700" height="1400" loading="lazy">}</div><figcaption>{a.cap}</figcaption></figure>}
+    </div>
+    <dl class="g-points">{a.points.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+    {a.note && <p class="tiny">{a.note}</p>}
+    {a.leads && <div class="g-leads" id="sales-leads">
+      <div><h2>Sales leads for brokers, and for any other business</h2>
+        <p>Need somebody to call? We look up companies that ship the kind of freight you move, find out who to ask for and write the first email. The list can go straight into Sales Desk with follow-ups set.</p>
+        <p><strong>You don’t have to be a broker.</strong> Cleaners, contractors, suppliers and anyone else who sells to other businesses can use the same service.</p>
+        <p class="h-acts"><a class="pill" href="/sales-leads">See how leads work</a> <a class="pill line" href="/contact?about=Sales+leads">Ask for leads</a></p></div>
+      <div class="lead-list" role="img" aria-label="A sample list of sales leads: company, who to ask for and why they fit">
+        {[['Lone Oak Steel Supply', 'Fort Worth', 'Ask for Dana, shipping manager', 'Ships flatbed every week'], ['Bluestem Machine Works', 'Waco', 'Ask for Chris, purchasing', 'Just opened a second plant'], ['Prairie Pipe and Valve', 'Tulsa', 'Ask for Sam, logistics', 'Hiring a freight coordinator']].map(([c, w, k, y]) => <p><b>{c}<small>{w}</small></b><span>{k}</span><em>{y}</em></p>)}
+        <p class="mail"><b>First email to Dana</b><span>Hi Dana, I saw Lone Oak ships plate and coil out of Fort Worth. We move steel on flatbeds through that lane. Who handles your carriers?</span></p>
+        <small class="made-up">Made-up companies, to show what you get.</small>
+      </div>
+    </div>}
+  </section>)}
+
   <section class="h-web" id="websites">
     <div class="h-copy">
       <h2>Websites with video</h2>
-      <p class="h-line">Let customers see your work before they call.</p>
-      <p>A few seconds from your phone is enough to start. I build the page, keep it quick to open, and put the button that brings in customers right on top.</p>
+      <p class="h-line">People decide in seconds. Show them the work.</p>
+      <p>Send a few clips from your phone. We turn them into a page that opens fast and puts the button you care about right where a thumb lands. English, Spanish or both.</p>
     </div>
-    <div class="kinds">
-      <article><div class="mock tall"><Film name="food" w={1080} h={1080} alt="Close-ups of Puerto Rican plates" />
-        <div class="over mid"><strong>Your kitchen</strong><span>Meal prep in Arlington</span><i>See this week’s menu</i><i>Order by text</i><i>Instagram</i></div></div>
-        <h3>Link page</h3><p>One address for your bio, your card and your QR code, with a short intro video.</p></article>
-      <article class="wide"><div class="mock"><Film name="food" w={1080} h={1080} alt="Close-ups of Puerto Rican plates behind a website headline" />
-        <div class="over"><strong>Dinner is handled.</strong><span>Cooked this weekend, at your door Monday.</span><i>Order now</i></div></div>
-        <h3>One-page website</h3><p>Video on top, then your services, reviews and booking. In English, Spanish or both.</p></article>
-      <article><div class="mock tall"><Film name="food" w={1080} h={1080} alt="A vertical clip of Puerto Rican plates for social media" />
-        <div class="over clip"><strong>New menu this week</strong><span>Order by Friday</span></div></div>
-        <h3>Website and social clips</h3><p>The same video, cut tall for Reels and TikTok, so one shoot does two jobs.</p></article>
+    <div class="sites">
+      <article class="big"><div class="web w-salon"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>rizosalon.example</span></div>
+        <div class="page"><Film name="hair" w={1280} h={860} alt="Copper and gold curls moving slowly" />
+          <div class="ui"><nav aria-hidden="true"><b>Rizo Salon</b><span>Services</span><span>Our work</span><span>Español</span></nav>
+            <strong>Curls, cut by someone who has them.</strong><p>Color, cuts and treatments for wavy, curly and coily hair.</p><u>Book a chair</u>
+            <ul aria-hidden="true"><li>Curl cut <b>$70</b></li><li>Balayage <b>from $180</b></li><li>Deep treatment <b>$45</b></li></ul></div></div></div>
+        <h3>A hair salon</h3><p>Services with prices, a gallery and online booking.</p></article>
+      <article class="small"><div class="web w-food"><div class="page"><Film name="food" w={1080} h={1080} alt="Close-ups of Puerto Rican plates" />
+          <div class="ui"><strong>Casa Luna Kitchen</strong><p>Puerto Rican meal prep, Arlington</p><u>See this week’s menu</u><u>Order by text</u><u>Catering</u><u>Instagram</u></div></div></div>
+        <h3>A link page</h3><p>One address for your bio, your business card and a QR code on the counter.</p></article>
+      <article class="small"><div class="web w-coach"><div class="page"><Film name="gymM" w={720} h={1280} alt="Weight plates sliding onto a barbell" />
+          <div class="ui"><strong>Coach Dee</strong><p>Strength training for people with jobs and kids.</p><u>Book a first session</u><u>Prices</u><u>Read what clients say</u></div></div></div>
+        <h3>A personal trainer</h3><p>A short page that goes in the Instagram bio and books the first session.</p></article>
+      <article class="big"><div class="web w-shine"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>clearcoatclub.example</span></div>
+        <div class="page"><Film name="gloss" w={1280} h={860} alt="Water beading on glossy blue car paint" />
+          <div class="ui"><nav aria-hidden="true"><b>Clear Coat Club</b><span>Packages</span><span>Before and after</span></nav>
+            <strong>Rain should roll right off.</strong><p>Mobile detailing and ceramic coating. We come to your driveway.</p><u>Get a price</u></div></div></div>
+        <h3>A mobile detailer</h3><p>Packages, before and after photos, and a price request that lands in your texts.</p></article>
     </div>
+    <div class="any"><p>Yours isn’t here? It can still look this good.</p><ul>{kindsOf.map((k) => <li>{k}</li>)}</ul></div>
     <p class="h-acts mid"><a class="pill" href="/contact?about=A+website">Get a website</a> <a class="pill line" href="/websites">See websites</a></p>
-    <p class="tiny">Design samples, made with menu photos from The Chef By The Cooper.</p>
+    <p class="tiny">These are design samples for made-up businesses. The food photos are from The Chef By The Cooper.</p>
   </section>
 
-  <section class="h-more">
-    <article class="t1"><h2>Sales leads, with the pitch already written</h2><p>Tell me who you want as a customer. I find companies that fit and write what to say to them.</p><a class="pill" href="/sales-leads">See how leads work</a></article>
-    <article class="t2"><h2>Your business isn’t on the list?</h2><p>If your office copies the same information from one program to another, I can build the screen you’re missing.</p><a class="pill" href="/contact?about=Something+custom">Tell me what you need</a></article>
-  </section>
+  <section class="g-custom"><div class="h-copy"><h2>Something else slowing you down?</h2><p>If your office copies the same information from one program to another, we can build the screen that’s missing.</p><p class="h-acts"><a class="pill" href="/contact?about=Something+custom">Tell us what you need</a></p></div></section>
 
   <section class="h-start"><div class="h-copy"><h2>How it starts</h2></div>
     <ol>
-      <li><h3>Show me one task</h3><p>15 minutes, by phone or at your office in Dallas-Fort Worth. You open what your team opens and I watch.</p></li>
-      <li><h3>Try it for 30 days</h3><p>I set it up for one team and test it with your own work before anybody relies on it.</p></li>
+      <li><h3>Show us one task</h3><p>It takes 15 minutes, by phone or at your office in Dallas-Fort Worth. You open what your team opens and Rob watches.</p></li>
+      <li><h3>Try it for 30 days</h3><p>We set it up for one team and test it with your own work before anybody relies on it.</p></li>
       <li><h3>Decide</h3><p>We time the work before and after. If it didn’t do what we agreed on, you can stop.</p></li>
     </ol>
-    <p class="h-acts"><a class="pill" href="/contact">Book a walkthrough</a></p>
+    <p class="g-price">One setup fee, then one flat monthly fee for the whole team. You get both numbers in writing before any work starts. <a href="/pricing">See how pricing works</a></p>
   </section>
-  </div>
-  <p class="note">The app screens use made-up names and numbers. Menu photos are from The Chef By The Cooper. RECOMP is in development. {by['terminal-ops'].note}</p>
+
+  <section class="h-end"><div class="h-copy">
+    <h2>Show us the screens your team has open</h2>
+    <p>Give us 15 minutes. We’ll tell you which ones can go away, and which ones can’t.</p>
+    <p class="h-acts"><a class="pill" href="/contact">Book a walkthrough</a> <a class="pill line" href={email}>Email rob@fewerscreen.com</a></p>
+  </div></section>
   <script src="../scripts/films.js"></script>
-  <script src="../scripts/cine.js"></script>
 </Layout>
